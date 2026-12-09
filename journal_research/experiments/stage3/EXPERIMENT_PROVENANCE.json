@@ -1,0 +1,98 @@
+{
+  "stage": "Stage 3 Experiment Provenance",
+  "git_branch": "journal-development",
+  "random_seed": 42,
+  "dataset_file": "Dataset.csv (local gitignored preliminary subset)",
+  "dataset_verified_patients": 14057,
+  "common_support_range_idx": [
+    11,
+    58
+  ],
+  "physionet_shift_hours": 6,
+  "additional_target_shift_hours": 0,
+  "risk_set_ratio_k": 10,
+  "split_sizes": {
+    "train_windows_12h": 3520,
+    "val_windows_12h": 847,
+    "train_windows_6h": 3520,
+    "val_windows_6h": 847,
+    "test_status": "LOCKED (excluded from all Stage 3 runs)"
+  },
+  "split_sha256_digests": {
+    "train": "ee2716ebebe04e660bf4a25e34e6818be3210ca8ff2e0767b0c7383e5da5f619",
+    "val": "98005355ee6eca56c62abd262644d34adac5aa6e7cfb9d66103db39a30e93fd0",
+    "test": "e1136a833ce74144f42f12310613a85603415f94c99bc44a33689625e663db04"
+  },
+  "rgcn_12h_encoder_provenance": {
+    "trained_from_fresh_init": true,
+    "conference_checkpoint_reused": false,
+    "best_epoch": 34,
+    "checkpoint_path": "journal_research\\artifacts\\checkpoints\\stage3\\rgcn_12h_best.pt",
+    "checkpoint_sha256": "24d75835beee67b4b325449f8bd576e466bf9500366c03a24a65917e643302c6",
+    "reused_by": [
+      "rgcn_xgboost_12h",
+      "rgcn_lightgbm_12h",
+      "rgcn_emb_only_xgb_12h"
+    ]
+  },
+  "model_artifacts": {
+    "logistic_regression_12h": {
+      "checkpoint": "journal_research\\artifacts\\checkpoints\\stage3\\logistic_regression_12h.joblib",
+      "n_features": 73
+    },
+    "random_forest_12h": {
+      "checkpoint": "journal_research\\artifacts\\checkpoints\\stage3\\random_forest_12h.joblib",
+      "n_features": 73
+    },
+    "xgboost_12h": {
+      "checkpoint": "journal_research\\artifacts\\checkpoints\\stage3\\xgboost_12h.joblib",
+      "n_features": 73
+    },
+    "lightgbm_12h": {
+      "checkpoint": "journal_research\\artifacts\\checkpoints\\stage3\\lightgbm_12h.joblib",
+      "n_features": 73
+    },
+    "gru_12h": {
+      "checkpoint": "journal_research\\artifacts\\checkpoints\\stage3\\gru_12h_best.pt",
+      "checkpoint_sha256": "98ef07a84e9ebeff54a7758e76f1dcd419610df589a35b51dc39d9439f29907c",
+      "epochs_ran": 39
+    },
+    "lstm_12h": {
+      "checkpoint": "journal_research\\artifacts\\checkpoints\\stage3\\lstm_12h_best.pt",
+      "checkpoint_sha256": "4e0e7cf8a49efc976ae6da488e9d13be7f8fd9917913d87e5a86cf372b9e0ab9",
+      "epochs_ran": 38
+    },
+    "rgcn_6h": {
+      "checkpoint": "journal_research\\artifacts\\checkpoints\\stage3\\rgcn_6h_best.pt",
+      "checkpoint_sha256": "9bc545553f392cd3338b93062cbf84ca9d3e016571bfab4b9e87d9f85c1e7aaf",
+      "epochs_ran": 29
+    },
+    "rgcn_12h": {
+      "checkpoint": "journal_research\\artifacts\\checkpoints\\stage3\\rgcn_12h_best.pt",
+      "checkpoint_sha256": "24d75835beee67b4b325449f8bd576e466bf9500366c03a24a65917e643302c6",
+      "epochs_ran": 40
+    },
+    "rgcn_xgboost_12h": {
+      "checkpoint": "journal_research\\artifacts\\checkpoints\\stage3\\rgcn_xgboost_12h.joblib",
+      "encoder_reused": "rgcn_12h",
+      "encoder_checkpoint": "journal_research\\artifacts\\checkpoints\\stage3\\rgcn_12h_best.pt",
+      "encoder_sha256": "24d75835beee67b4b325449f8bd576e466bf9500366c03a24a65917e643302c6",
+      "gbdt_fit_only_s": 2.061,
+      "embedding_extraction_s": 1.464,
+      "rgcn_encoder_val_ms": 269.9797
+    },
+    "rgcn_lightgbm_12h": {
+      "checkpoint": "journal_research\\artifacts\\checkpoints\\stage3\\rgcn_lightgbm_12h.joblib",
+      "encoder_reused": "rgcn_12h",
+      "encoder_checkpoint": "journal_research\\artifacts\\checkpoints\\stage3\\rgcn_12h_best.pt",
+      "encoder_sha256": "24d75835beee67b4b325449f8bd576e466bf9500366c03a24a65917e643302c6",
+      "gbdt_fit_only_s": 0.462,
+      "embedding_extraction_s": 1.464,
+      "rgcn_encoder_val_ms": 269.9797
+    }
+  },
+  "full_official_dataset_status": {
+    "sets_a_and_b_present_locally": false,
+    "reason": "Only preliminary Dataset.csv (14,057 patients) present locally; acquisition protocol documented in FULL_DATASET_READINESS.md"
+  }
+}
