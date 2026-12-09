@@ -1,0 +1,25 @@
+section,regime,split,metric_or_group,total_patients,septic_patients,non_septic_patients,total_windows,positive_windows,negative_windows,prevalence,auroc_pred_idx,auroc_iculos,auprc_iculos,shortfalls,notes
+dataset_overall,raw_physionet_subset,all,all_admissions,14057,1239,12818,546122,11850,534272,0.021698,,,,,Patient prevalence=0.088141
+unit_breakdown,raw_physionet_subset,all,MICU,3640,386,3254,,,,0.106044,,,,,
+unit_breakdown,raw_physionet_subset,all,SICU,3748,143,3605,,,,0.038154,,,,,
+unit_breakdown,raw_physionet_subset,all,Both,0,0,0,,,,0.0,,,,,
+unit_breakdown,raw_physionet_subset,all,HospitalB_Unattributed,6669,710,5959,,,,0.106463,,,,,
+patient_split,unified_stratified_70_15_15,train,patient_count,9839,867,8972,,,,0.088119,,,,,sha256_prefix=ee2716ebebe0
+sampling_regime,risk_set_matched_cs_11_58_k10,train,matched_windows,3510,320,3190,3520,320,3200,0.090909,0.5,0.500755,0.101062,1,"Shared identical (Patient_ID, T_pred) targets for 6h and 12h models"
+sampling_regime,causal_rolling_cs_11_58,train,hourly_windows,9471,320,9455,250799,320,250479,0.001276,0.567136,0.566378,0.002559,0,
+sampling_regime,causal_rolling_full_ge_11,train,hourly_windows,9471,584,9455,267874,584,267290,0.00218,0.729356,0.728883,0.010507,0,Post-58h censored control dropoff induces AUROC(ICULOS) elevation
+patient_split,unified_stratified_70_15_15,val,patient_count,2109,186,1923,,,,0.088193,,,,,sha256_prefix=98005355ee6e
+sampling_regime,risk_set_matched_cs_11_58_k10,val,matched_windows,828,77,751,847,77,770,0.090909,0.5,0.509116,0.120755,2,"Shared identical (Patient_ID, T_pred) targets for 6h and 12h models"
+sampling_regime,causal_rolling_cs_11_58,val,hourly_windows,2032,77,2030,54347,77,54270,0.001417,0.597527,0.602481,0.01736,0,
+sampling_regime,causal_rolling_full_ge_11,val,hourly_windows,2032,135,2030,57824,135,57689,0.002335,0.737266,0.740229,0.01131,0,Post-58h censored control dropoff induces AUROC(ICULOS) elevation
+patient_split,unified_stratified_70_15_15,test,patient_count,2109,186,1923,,,,0.088193,,,,,sha256_prefix=e1136a833ce7
+sampling_regime,risk_set_matched_cs_11_58_k10,test,matched_windows,726,66,660,726,66,660,0.090909,0.5,0.492631,0.104254,0,"Shared identical (Patient_ID, T_pred) targets for 6h and 12h models"
+sampling_regime,causal_rolling_cs_11_58,test,hourly_windows,2034,66,2031,54233,66,54167,0.001217,0.520867,0.511764,0.002294,0,
+sampling_regime,causal_rolling_full_ge_11,test,hourly_windows,2034,132,2031,57974,132,57842,0.002277,0.728356,0.724103,0.011719,0,Post-58h censored control dropoff induces AUROC(ICULOS) elevation
+vital_missingness,raw_physionet_subset,all,HR,,,,,,,0.077131,,,,,Fraction of ICU hours missing
+vital_missingness,raw_physionet_subset,all,O2Sat,,,,,,,0.120493,,,,,Fraction of ICU hours missing
+vital_missingness,raw_physionet_subset,all,Temp,,,,,,,0.662143,,,,,Fraction of ICU hours missing
+vital_missingness,raw_physionet_subset,all,SBP,,,,,,,0.152352,,,,,Fraction of ICU hours missing
+vital_missingness,raw_physionet_subset,all,MAP,,,,,,,0.101801,,,,,Fraction of ICU hours missing
+vital_missingness,raw_physionet_subset,all,DBP,,,,,,,0.478743,,,,,Fraction of ICU hours missing
+vital_missingness,raw_physionet_subset,all,Resp,,,,,,,0.097868,,,,,Fraction of ICU hours missing

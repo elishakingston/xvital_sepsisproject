@@ -1,0 +1,274 @@
+{
+  "protocol_version": "Stage-1-Journal-Baseline",
+  "random_seed": 42,
+  "common_support_range_idx": [
+    11,
+    58
+  ],
+  "lookback_options_hours": [
+    6,
+    12
+  ],
+  "risk_set_ratio_k": 10,
+  "dataset_integrity": {
+    "raw_shape": [
+      546123,
+      44
+    ],
+    "clean_shape": [
+      546122,
+      44
+    ],
+    "trailing_all_nan_rows_removed": 1,
+    "missing_expected_columns": [],
+    "extra_columns": [],
+    "duplicate_patient_hour_rows": 0,
+    "duplicate_patient_iculos_rows": 0,
+    "non_unit_hour_jumps": 0,
+    "non_unit_iculos_jumps": 0,
+    "sepsis_label_non_contiguous_stays": 0,
+    "sepsis_positive_run_length_histogram": {
+      "6": 2,
+      "7": 2,
+      "8": 60,
+      "9": 406,
+      "10": 769
+    }
+  },
+  "patient_isolation_checks": {
+    "train_val_disjoint": true,
+    "train_test_disjoint": true,
+    "val_test_disjoint": true,
+    "all_pairwise_disjoint": true,
+    "stratification_bucket_counts": {
+      "0_HospB_0": 5866,
+      "0_HospB_1": 93,
+      "0_MICU_0": 3214,
+      "0_MICU_1": 40,
+      "0_SICU_0": 3584,
+      "0_SICU_1": 21,
+      "1_HospB_0": 710,
+      "1_MICU_0": 386,
+      "1_SICU_0": 143
+    },
+    "split_sizes": {
+      "train": 9839,
+      "val": 2109,
+      "test": 2109
+    },
+    "split_sha256_digests": {
+      "train": "ee2716ebebe04e660bf4a25e34e6818be3210ca8ff2e0767b0c7383e5da5f619",
+      "val": "98005355ee6eca56c62abd262644d34adac5aa6e7cfb9d66103db39a30e93fd0",
+      "test": "e1136a833ce74144f42f12310613a85603415f94c99bc44a33689625e663db04"
+    }
+  },
+  "training_stats_isolation": {
+    "fitted_on_train_only": true,
+    "train_rows_used": 381526,
+    "train_patients_used": 9839,
+    "val_test_perturbation_invariance_passed": true,
+    "train_stats_sha256": "2f592e3a8a9d5a902f12edad932cb0c79be9835af553e45f1ee010cb4f19cfd4",
+    "medians": [
+      84.0,
+      98.0,
+      37.06,
+      119.0,
+      77.0,
+      59.0,
+      18.0
+    ],
+    "means": [
+      85.0101,
+      97.2536,
+      37.0329,
+      121.2335,
+      78.9801,
+      60.3078,
+      18.7876
+    ],
+    "stds": [
+      17.0504,
+      2.9302,
+      0.784,
+      21.5274,
+      15.0702,
+      12.6653,
+      5.3643
+    ]
+  },
+  "temporal_causality_checks": {
+    "backward_fill_removed": true,
+    "prefix_invariance_samples_tested": 75,
+    "prefix_invariance_all_passed": true
+  },
+  "double_shifting_audit": {
+    "physionet_rule_first_pos_idx_shift_hours": 6,
+    "stage1_additional_shift_hours": 0,
+    "effective_prediction_target": "t_sepsis - 6h (matches SepsisLabel == 1 onset)",
+    "conference_double_shifted_target": "t_sepsis - 12h (first_pos_idx - 6 subtracted again)",
+    "septic_stays_excluded_under_conf_12h_cutoff_lt17": 490,
+    "septic_stays_excluded_under_aligned_cs_lt11": 388,
+    "septic_stays_in_common_support_11_58": 463,
+    "septic_stays_post_common_support_gt58": 388
+  },
+  "comparable_6h_12h_parity": {
+    "train": {
+      "total_risk_set_coords": 3520,
+      "paired_6h_12h_identical_target": 3520,
+      "strict_max_idx_le_pred_idx": true
+    },
+    "val": {
+      "total_risk_set_coords": 847,
+      "paired_6h_12h_identical_target": 847,
+      "strict_max_idx_le_pred_idx": true
+    },
+    "test": {
+      "total_risk_set_coords": 726,
+      "paired_6h_12h_identical_target": 726,
+      "strict_max_idx_le_pred_idx": true
+    }
+  },
+  "graph_construction_checks": {
+    "train": {
+      "dim_ok_6h_42x11_322edges": true,
+      "dim_ok_12h_84x11_658edges": true,
+      "zero_nan_or_inf_across_all_graphs": true
+    },
+    "val": {
+      "dim_ok_6h_42x11_322edges": true,
+      "dim_ok_12h_84x11_658edges": true,
+      "zero_nan_or_inf_across_all_graphs": true
+    },
+    "test": {
+      "dim_ok_6h_42x11_322edges": true,
+      "dim_ok_12h_84x11_658edges": true,
+      "zero_nan_or_inf_across_all_graphs": true
+    }
+  },
+  "sampling_diagnostics": {
+    "risk_set_matched": {
+      "train": {
+        "total_windows": 3520,
+        "positive_windows": 320,
+        "negative_windows": 3200,
+        "prevalence": 0.090909,
+        "unique_patients": 3510,
+        "unique_control_patients": 3190,
+        "shortfalls": 1,
+        "total_septic_in_split": 867,
+        "auroc_pred_idx": 0.5,
+        "auroc_iculos": 0.500755,
+        "auprc_iculos": 0.101062
+      },
+      "val": {
+        "total_windows": 847,
+        "positive_windows": 77,
+        "negative_windows": 770,
+        "prevalence": 0.090909,
+        "unique_patients": 828,
+        "unique_control_patients": 751,
+        "shortfalls": 2,
+        "total_septic_in_split": 186,
+        "auroc_pred_idx": 0.5,
+        "auroc_iculos": 0.509116,
+        "auprc_iculos": 0.120755
+      },
+      "test": {
+        "total_windows": 726,
+        "positive_windows": 66,
+        "negative_windows": 660,
+        "prevalence": 0.090909,
+        "unique_patients": 726,
+        "unique_control_patients": 660,
+        "shortfalls": 0,
+        "total_septic_in_split": 186,
+        "auroc_pred_idx": 0.5,
+        "auroc_iculos": 0.492631,
+        "auprc_iculos": 0.104254
+      }
+    },
+    "causal_rolling_common_support": {
+      "train": {
+        "total_windows": 250799,
+        "positive_windows": 320,
+        "negative_windows": 250479,
+        "prevalence": 0.001276,
+        "unique_patients": 9471,
+        "unique_control_patients": 9455,
+        "shortfalls": 0,
+        "total_septic_in_split": 867,
+        "auroc_pred_idx": 0.567136,
+        "auroc_iculos": 0.566378,
+        "auprc_iculos": 0.002559
+      },
+      "val": {
+        "total_windows": 54347,
+        "positive_windows": 77,
+        "negative_windows": 54270,
+        "prevalence": 0.001417,
+        "unique_patients": 2032,
+        "unique_control_patients": 2030,
+        "shortfalls": 0,
+        "total_septic_in_split": 186,
+        "auroc_pred_idx": 0.597527,
+        "auroc_iculos": 0.602481,
+        "auprc_iculos": 0.01736
+      },
+      "test": {
+        "total_windows": 54233,
+        "positive_windows": 66,
+        "negative_windows": 54167,
+        "prevalence": 0.001217,
+        "unique_patients": 2034,
+        "unique_control_patients": 2031,
+        "shortfalls": 0,
+        "total_septic_in_split": 186,
+        "auroc_pred_idx": 0.520867,
+        "auroc_iculos": 0.511764,
+        "auprc_iculos": 0.002294
+      }
+    },
+    "causal_rolling_full": {
+      "train": {
+        "total_windows": 267874,
+        "positive_windows": 584,
+        "negative_windows": 267290,
+        "prevalence": 0.00218,
+        "unique_patients": 9471,
+        "unique_control_patients": 9455,
+        "shortfalls": 0,
+        "total_septic_in_split": 867,
+        "auroc_pred_idx": 0.729356,
+        "auroc_iculos": 0.728883,
+        "auprc_iculos": 0.010507
+      },
+      "val": {
+        "total_windows": 57824,
+        "positive_windows": 135,
+        "negative_windows": 57689,
+        "prevalence": 0.002335,
+        "unique_patients": 2032,
+        "unique_control_patients": 2030,
+        "shortfalls": 0,
+        "total_septic_in_split": 186,
+        "auroc_pred_idx": 0.737266,
+        "auroc_iculos": 0.740229,
+        "auprc_iculos": 0.01131
+      },
+      "test": {
+        "total_windows": 57974,
+        "positive_windows": 132,
+        "negative_windows": 57842,
+        "prevalence": 0.002277,
+        "unique_patients": 2034,
+        "unique_control_patients": 2031,
+        "shortfalls": 0,
+        "total_septic_in_split": 186,
+        "auroc_pred_idx": 0.728356,
+        "auroc_iculos": 0.724103,
+        "auprc_iculos": 0.011719
+      }
+    }
+  },
+  "overall_all_checks_passed": true
+}
