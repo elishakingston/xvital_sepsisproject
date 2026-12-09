@@ -1,0 +1,77 @@
+{
+  "dynamic_features": {
+    "Normalized Vital Value": {
+      "attribution": 0.2024601846933365,
+      "percentage": 20.25,
+      "type": "Dynamic / Contextual Physiological Feature",
+      "description": "Dynamic temporal observation or trajectory delta value."
+    },
+    "Missingness Mask": {
+      "attribution": 0.3753708302974701,
+      "percentage": 37.54,
+      "type": "Dynamic / Contextual Physiological Feature",
+      "description": "Dynamic temporal observation or trajectory delta value."
+    },
+    "Temporal Coordinate": {
+      "attribution": 0.08964432030916214,
+      "percentage": 8.96,
+      "type": "Dynamic / Contextual Physiological Feature",
+      "description": "Dynamic temporal observation or trajectory delta value."
+    },
+    "Temporal Delta": {
+      "attribution": 0.046025440096855164,
+      "percentage": 4.6,
+      "type": "Dynamic / Contextual Physiological Feature",
+      "description": "Dynamic temporal observation or trajectory delta value."
+    }
+  },
+  "static_features": {
+    "Vital Identity: HR": {
+      "attribution": 0.020380379632115364,
+      "percentage": 2.04,
+      "type": "Static Graph Identity Feature",
+      "description": "Static one-hot structural identity of the node within the graph lattice."
+    },
+    "Vital Identity: O2Sat": {
+      "attribution": 0.024225883185863495,
+      "percentage": 2.42,
+      "type": "Static Graph Identity Feature",
+      "description": "Static one-hot structural identity of the node within the graph lattice."
+    },
+    "Vital Identity: Temp": {
+      "attribution": 0.05651722848415375,
+      "percentage": 5.65,
+      "type": "Static Graph Identity Feature",
+      "description": "Static one-hot structural identity of the node within the graph lattice."
+    },
+    "Vital Identity: SBP": {
+      "attribution": 0.03072839044034481,
+      "percentage": 3.07,
+      "type": "Static Graph Identity Feature",
+      "description": "Static one-hot structural identity of the node within the graph lattice."
+    },
+    "Vital Identity: MAP": {
+      "attribution": 0.04938887432217598,
+      "percentage": 4.94,
+      "type": "Static Graph Identity Feature",
+      "description": "Static one-hot structural identity of the node within the graph lattice."
+    },
+    "Vital Identity: DBP": {
+      "attribution": 0.017141832038760185,
+      "percentage": 1.71,
+      "type": "Static Graph Identity Feature",
+      "description": "Static one-hot structural identity of the node within the graph lattice."
+    },
+    "Vital Identity: Resp": {
+      "attribution": 0.08811671286821365,
+      "percentage": 8.81,
+      "type": "Static Graph Identity Feature",
+      "description": "Static one-hot structural identity of the node within the graph lattice."
+    }
+  },
+  "dynamic_total_attribution": 0.7135007753968239,
+  "static_total_attribution": 0.28649930097162724,
+  "dynamic_percentage": 71.35,
+  "static_percentage": 28.65,
+  "methodology_note": "Static vital identity features encode the discrete physiological node category. Dynamic features reflect observed continuous measurements, missingness indicators, and temporal velocities."
+}

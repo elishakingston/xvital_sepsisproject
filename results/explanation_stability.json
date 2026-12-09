@@ -1,0 +1,8 @@
+{
+  "n_iterations": 20,
+  "max_probability_difference": 0.0,
+  "max_node_attribution_difference": 0.0,
+  "max_feature_attribution_difference": 0.0,
+  "max_temporal_attribution_difference": 0.0,
+  "is_stable": true
+}

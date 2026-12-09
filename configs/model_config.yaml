@@ -1,0 +1,245 @@
+# X-VitalGNN Production Configuration Specification
+
+models:
+  primary_12h:
+    name: "Temporal-Dynamics X-VitalGNN (12-Hour Recommended Research Model)"
+    checkpoint: "models/xvitalgnn_final.pt"
+    calibrator_artifact: "models/xvitalgnn_12h_calibrator.pkl"
+    lookback_hours: 12
+    prediction_horizon_hours: 6
+    nodes: 84
+    node_features: 11
+    num_relations: 2
+    undirected_edges: 329
+    directed_pairs: 658
+    temporal_relations: 77
+    cross_vital_relations: 252
+    rgcn_layers: 2
+    hidden_dim: 64
+    dropout: 0.30
+    pooling: "Global Mean (64) + Global Max (64) = 128-dim Embedding"
+    classifier: "128 -> 64 -> 1"
+    loss_function: "Binary Focal Loss (gamma=1.0, alpha=0.90)"
+    optimizer: "AdamW (lr=0.001, weight_decay=1e-4)"
+    raw_decision_threshold: 0.36
+    calibration:
+      method: "Platt Scaling (Sigmoid)"
+      validation_brier_score_raw: 0.122433
+      validation_brier_score_calibrated: 0.021635
+      validation_ece_raw: 0.311818
+      validation_ece_calibrated: 0.004313
+      calibrated_decision_threshold: 0.0200
+      validation_operating_point:
+        sensitivity: 0.7833
+        specificity: 0.6253
+        precision: 0.0476
+        f1_score: 0.0898
+        accuracy: 0.6290
+    held_out_test_bootstrap_95ci:
+      bootstrap_iterations: 2000
+      bootstrap_unit: "patient"
+      random_seed: 42
+      accuracy: { point_estimate: 0.6287, ci_lower: 0.6118, ci_upper: 0.6457 }
+      sensitivity: { point_estimate: 0.7757, ci_lower: 0.6917, ci_upper: 0.8522 }
+      specificity: { point_estimate: 0.6256, ci_lower: 0.6084, ci_upper: 0.6429 }
+      precision: { point_estimate: 0.0425, ci_lower: 0.0331, ci_upper: 0.0519 }
+      f1_score: { point_estimate: 0.0805, ci_lower: 0.0634, ci_upper: 0.0975 }
+      auroc: { point_estimate: 0.7629, ci_lower: 0.7159, ci_upper: 0.8076 }
+      auprc: { point_estimate: 0.0729, ci_lower: 0.0515, ci_upper: 0.1121 }
+      auprc_lift: { point_estimate: 3.48, ci_lower: 2.45, ci_upper: 5.34 }
+      brier_score: { point_estimate: 0.0200, ci_lower: 0.0166, ci_upper: 0.0238 }
+
+  secondary_6h:
+    name: "Temporal-Dynamics X-VitalGNN (6-Hour Production Model)"
+    checkpoint: "models/xvitalgnn_6h_final.pt"
+    calibrator_artifact: "models/xvitalgnn_6h_calibrator.pkl"
+    lookback_hours: 6
+    prediction_horizon_hours: 6
+    nodes: 42
+    node_features: 11
+    num_relations: 2
+    undirected_edges: 161
+    directed_pairs: 322
+    temporal_relations: 35
+    cross_vital_relations: 126
+    rgcn_layers: 2
+    hidden_dim: 64
+    dropout: 0.30
+    pooling: "Global Mean (64) + Global Max (64) = 128-dim Embedding"
+    classifier: "128 -> 64 -> 1"
+    loss_function: "Binary Focal Loss (gamma=1.0, alpha=0.90)"
+    optimizer: "AdamW (lr=0.001, weight_decay=1e-4)"
+    raw_decision_threshold: 0.30
+    calibration:
+      method: "Platt Scaling (Sigmoid)"
+      validation_brier_score_raw: 0.089031
+      validation_brier_score_calibrated: 0.011489
+      validation_ece_raw: 0.275529
+      validation_ece_calibrated: 0.000273
+      calibrated_decision_threshold: 0.0100
+      validation_operating_point:
+        sensitivity: 0.8271
+        specificity: 0.6471
+        precision: 0.0276
+        f1_score: 0.0535
+        accuracy: 0.6493
+    held_out_test_bootstrap_95ci:
+      bootstrap_iterations: 2000
+      bootstrap_unit: "patient"
+      random_seed: 42
+      accuracy: { point_estimate: 0.6352, ci_lower: 0.6195, ci_upper: 0.6513 }
+      sensitivity: { point_estimate: 0.6942, ci_lower: 0.6142, ci_upper: 0.7721 }
+      specificity: { point_estimate: 0.6346, ci_lower: 0.6188, ci_upper: 0.6507 }
+      precision: { point_estimate: 0.0205, ci_lower: 0.0161, ci_upper: 0.0251 }
+      f1_score: { point_estimate: 0.0399, ci_lower: 0.0314, ci_upper: 0.0486 }
+      auroc: { point_estimate: 0.7235, ci_lower: 0.6767, ci_upper: 0.7684 }
+      auprc: { point_estimate: 0.0320, ci_lower: 0.0228, ci_upper: 0.0526 }
+      auprc_lift: { point_estimate: 2.94, ci_lower: 2.09, ci_upper: 4.83 }
+      brier_score: { point_estimate: 0.0107, ci_lower: 0.0089, ci_upper: 0.0126 }
+
+vitals_monitored:
+  - "HR"
+  - "O2Sat"
+  - "Temp"
+  - "SBP"
+  - "MAP"
+  - "DBP"
+  - "Resp"
+
+node_feature_dimensions:
+  1: "Normalized Vital Value"
+  2: "Missingness Mask"
+  3: "Temporal Coordinate"
+  4: "Missingness-Aware Temporal Delta"
+  5: "HR One-Hot Identity"
+  6: "O2Sat One-Hot Identity"
+  7: "Temp One-Hot Identity"
+  8: "SBP One-Hot Identity"
+  9: "MAP One-Hot Identity"
+  10: "DBP One-Hot Identity"
+  11: "Resp One-Hot Identity"
+
+phase_q_baselines:
+  evaluation_cohort: "Held-Out Test Set (N=2,109 patients, 5,107 windows, 107 pos, 5,000 neg)"
+  models:
+    clinical_logistic_regression:
+      auroc: 0.6929
+      auprc: 0.0459
+      f1_score: 0.0608
+      sensitivity: 0.7570
+      specificity: 0.5048
+      checkpoint: "models/baselines/clinical_logistic_regression.pkl"
+    lstm:
+      auroc: 0.7230
+      auprc: 0.0692
+      f1_score: 0.0723
+      sensitivity: 0.5981
+      specificity: 0.6802
+      checkpoint: "models/baselines/lstm.pt"
+    gru:
+      auroc: 0.7400
+      auprc: 0.0716
+      f1_score: 0.0782
+      sensitivity: 0.6449
+      specificity: 0.6824
+      checkpoint: "models/baselines/gru.pt"
+    gcn:
+      auroc: 0.6999
+      auprc: 0.0574
+      f1_score: 0.0647
+      sensitivity: 0.7290
+      specificity: 0.5550
+      checkpoint: "models/baselines/gcn.pt"
+    single_relation_rgcn:
+      auroc: 0.7244
+      auprc: 0.0683
+      f1_score: 0.0734
+      sensitivity: 0.7290
+      specificity: 0.6120
+      checkpoint: "models/baselines/single_relation_rgcn.pt"
+    full_xvitalgnn:
+      auroc: 0.7628
+      auprc: 0.0734
+      f1_score: 0.0768
+      sensitivity: 0.7757
+      specificity: 0.6058
+      checkpoint: "models/xvitalgnn_final.pt"
+  paired_bootstrap_differences_95ci:
+    xvitalgnn_vs_lstm: { delta_auroc: "+0.0397 [0.0108, 0.0676]", delta_auprc: "+0.0061 [-0.0157, 0.0272]" }
+    xvitalgnn_vs_gru: { delta_auroc: "+0.0230 [-0.0124, 0.0604]", delta_auprc: "+0.0015 [-0.0225, 0.0232]" }
+    xvitalgnn_vs_gcn: { delta_auroc: "+0.0623 [0.0252, 0.0977]", delta_auprc: "+0.0156 [-0.0141, 0.0469]" }
+    xvitalgnn_vs_single_relation_rgcn: { delta_auroc: "+0.0382 [0.0085, 0.0689]", delta_auprc: "+0.0065 [-0.0152, 0.0269]" }
+
+phase_q_ablations:
+  full_xvitalgnn: { auroc: 0.7628, auprc: 0.0734, f1_score: 0.0768 }
+  no_temporal_edges: { auroc: 0.6863, auprc: 0.0525, f1_score: 0.0694, delta_auroc: -0.0765 }
+  no_cross_vital_edges: { auroc: 0.7342, auprc: 0.0560, f1_score: 0.0806, delta_auroc: -0.0286 }
+  single_relation_merged: { auroc: 0.7244, auprc: 0.0683, f1_score: 0.0734, delta_auroc: -0.0384 }
+  no_velocity_delta: { auroc: 0.7498, auprc: 0.0637, f1_score: 0.0809, delta_auroc: -0.0130 }
+  no_missingness_mask: { auroc: 0.6727, auprc: 0.0376, f1_score: 0.0655, delta_auroc: -0.0901 }
+
+phase_r_explainability:
+  node_mapping_formula: "node_index = time_index * 7 + vital_index"
+  node_count_12h: 84
+  node_count_6h: 42
+  feature_dimensions: 11
+  dynamic_features:
+    count: 4
+    indices: [0, 1, 2, 3]
+    labels: ["Normalized Vital Value", "Missingness Mask", "Temporal Coordinate", "Temporal Delta"]
+    attribution_percentage_12h: 71.35
+  static_identity_features:
+    count: 7
+    indices: [4, 5, 6, 7, 8, 9, 10]
+    labels: ["Vital Identity: HR", "Vital Identity: O2Sat", "Vital Identity: Temp", "Vital Identity: SBP", "Vital Identity: MAP", "Vital Identity: DBP", "Vital Identity: Resp"]
+    attribution_percentage_12h: 28.65
+  stability_n_runs: 20
+  stability_max_probability_diff: 0.0
+  stability_max_node_attribution_diff: 0.0
+  perturbation_high_vs_low_sensitivity_ratio: 1.30
+  prediction_preservation_delta: 0.0
+  validation_tests_passed: "20/20 (100%)"
+
+phase_s_robustness:
+  dataset_variables_audited:
+    available: ["Age", "Gender", "Unit1", "Unit2", "Patient_ID", "SepsisLabel", "Hour", "ICULOS", "HR", "O2Sat", "Temp", "SBP", "MAP", "DBP", "Resp"]
+    unavailable: ["Race", "Ethnicity", "Insurance_Type", "SOFA_Score", "APACHE_Score"]
+  controlled_missingness_12h:
+    0_pct: { auroc: 0.7920, auprc: 0.1328, sensitivity: 0.7833, specificity: 0.6253, brier_score: 0.0216 }
+    10_pct: { auroc: 0.7787, auprc: 0.1181, sensitivity: 0.7917, specificity: 0.6235, delta_auroc: -0.0133 }
+    20_pct: { auroc: 0.7779, auprc: 0.1234, sensitivity: 0.7583, specificity: 0.5994, delta_auroc: -0.0141 }
+    30_pct: { auroc: 0.7640, auprc: 0.1182, sensitivity: 0.7333, specificity: 0.5733, delta_auroc: -0.0280 }
+    40_pct: { auroc: 0.7445, auprc: 0.1140, sensitivity: 0.7333, specificity: 0.5290, delta_auroc: -0.0475 }
+  controlled_missingness_6h:
+    0_pct: { auroc: 0.8082, auprc: 0.0822, sensitivity: 0.8271, specificity: 0.6471, brier_score: 0.0115 }
+    10_pct: { auroc: 0.7930, auprc: 0.0645, sensitivity: 0.7820, specificity: 0.6716, delta_auroc: -0.0152 }
+    20_pct: { auroc: 0.7757, auprc: 0.0562, sensitivity: 0.7368, specificity: 0.6810, delta_auroc: -0.0325 }
+    30_pct: { auroc: 0.7583, auprc: 0.0515, sensitivity: 0.6917, specificity: 0.6738, delta_auroc: -0.0499 }
+    40_pct: { auroc: 0.7325, auprc: 0.0416, sensitivity: 0.6692, specificity: 0.6554, delta_auroc: -0.0757 }
+  structured_missingness_12h:
+    remove_temp: { auroc: 0.7599, delta_auroc: -0.0321 }
+    remove_dbp: { auroc: 0.7771, delta_auroc: -0.0149 }
+    remove_o2sat: { auroc: 0.7852, delta_auroc: -0.0068 }
+    remove_time_slice: { auroc: 0.7731, delta_auroc: -0.0189 }
+    remove_early_window: { auroc: 0.7428, delta_auroc: -0.0492 }
+    remove_latest_window: { auroc: 0.7909, delta_auroc: -0.0011 }
+  subgroups_12h:
+    age_groups:
+      younger_under_50: { patient_count: 449, positive_cases: 32, auroc: 0.8084, auprc: 0.1338, sensitivity: 0.7812, specificity: 0.6433 }
+      middle_aged_50_64: { patient_count: 577, positive_cases: 31, auroc: 0.7978, auprc: 0.1748, sensitivity: 0.8065, specificity: 0.6338 }
+      older_adults_65_74: { patient_count: 448, positive_cases: 24, auroc: 0.8076, auprc: 0.1518, sensitivity: 0.8333, specificity: 0.5927 }
+      elderly_75_plus: { patient_count: 541, positive_cases: 33, auroc: 0.7596, auprc: 0.1202, sensitivity: 0.7273, specificity: 0.6298 }
+    sex_groups:
+      female: { patient_count: 894, positive_cases: 47, auroc: 0.7802, auprc: 0.0878, sensitivity: 0.7660, specificity: 0.6279 }
+      male: { patient_count: 1121, positive_cases: 73, auroc: 0.7986, auprc: 0.1676, sensitivity: 0.7945, specificity: 0.6232 }
+    icu_unit_groups:
+      micu: { patient_count: 513, positive_cases: 27, auroc: 0.7996, auprc: 0.0952, sensitivity: 0.7037, specificity: 0.6944 }
+      sicu: { patient_count: 535, positive_cases: 13, auroc: 0.8331, auprc: 0.0572, sensitivity: 0.9231, specificity: 0.5593 }
+      hospital_b: { patient_count: 967, positive_cases: 80, auroc: 0.7935, auprc: 0.1881, sensitivity: 0.7875, specificity: 0.6243 }
+  input_perturbations:
+    max_absolute_mean_shift: 0.0162
+    stability_status: "Stable Response (< 0.05 mean probability shift for all 7 vitals)"
+  test_suite_passed: "20/20 (100%)"
+
+
+

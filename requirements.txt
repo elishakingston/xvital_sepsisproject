@@ -1,0 +1,18 @@
+# Core ML & Numerical Computing
+numpy>=1.22.0
+pandas>=1.4.0
+scipy>=1.8.0
+scikit-learn>=1.0.0
+matplotlib>=3.5.0
+seaborn>=0.11.0
+networkx>=2.8.0
+torch>=1.12.0
+torch-geometric>=2.1.0
+pyyaml>=6.0
+
+# API & Production Web Stack
+fastapi>=0.100.0
+uvicorn>=0.22.0
+pydantic>=2.0.0
+python-multipart>=0.0.6
+httpx>=0.24.0

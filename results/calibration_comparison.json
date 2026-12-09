@@ -1,0 +1,31 @@
+{
+  "phase": "Phase O - Probability Calibration & Risk-Score Validation",
+  "validation_only": true,
+  "test_set_isolated": true,
+  "models": {
+    "12h_model": {
+      "selected_method": "Platt Scaling (Sigmoid)",
+      "raw_brier": 0.12243250484537335,
+      "calibrated_brier": 0.021634895783739762,
+      "raw_ece": 0.31181817752070645,
+      "calibrated_ece": 0.004312905553498317,
+      "selected_threshold": 0.02,
+      "validation_sensitivity": 0.7833333333333333,
+      "validation_specificity": 0.6253240279162513,
+      "validation_precision": 0.0476431829700963,
+      "validation_f1": 0.08982322025800288
+    },
+    "6h_model": {
+      "selected_method": "Platt Scaling (Sigmoid)",
+      "raw_brier": 0.08903114071043747,
+      "calibrated_brier": 0.011489002457186061,
+      "raw_ece": 0.27552887405700205,
+      "calibrated_ece": 0.0002733909626874604,
+      "selected_threshold": 0.01,
+      "validation_sensitivity": 0.8270676691729323,
+      "validation_specificity": 0.6470963624760689,
+      "validation_precision": 0.027631248430042703,
+      "validation_f1": 0.05347593582887701
+    }
+  }
+}

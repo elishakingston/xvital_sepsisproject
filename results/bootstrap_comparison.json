@@ -1,0 +1,334 @@
+{
+  "phase": "Phase P - Patient-Level Statistical Validation",
+  "bootstrap_parameters": {
+    "iterations": 2000,
+    "random_seed": 42,
+    "ci_method": "percentile_bootstrap_95"
+  },
+  "models": {
+    "12h_model": {
+      "model": "Temporal-Dynamics X-VitalGNN (12-Hour)",
+      "lookback_hours": 12,
+      "prediction_horizon_hours": 6,
+      "test_cohort": {
+        "unique_patients": 2109,
+        "total_windows": 5107,
+        "positive_windows": 107,
+        "negative_windows": 5000,
+        "prevalence": 0.02095163501076953
+      },
+      "bootstrap_parameters": {
+        "unit": "patient",
+        "iterations": 2000,
+        "random_seed": 42,
+        "invalid_replicates": 0,
+        "ci_method": "percentile_bootstrap_95"
+      },
+      "decision_threshold": 0.02,
+      "calibration_method": "Platt Scaling (Sigmoid)",
+      "metrics": {
+        "accuracy": {
+          "point_estimate": 0.6287448599960838,
+          "ci_lower": 0.6118419451758654,
+          "ci_upper": 0.6457036387434311,
+          "std_error": 0.008651788170090591,
+          "bootstrap_mean": 0.6286565644290266,
+          "bootstrap_median": 0.628737272628227
+        },
+        "sensitivity": {
+          "point_estimate": 0.7757009345794392,
+          "ci_lower": 0.6916647196261682,
+          "ci_upper": 0.8521930946291558,
+          "std_error": 0.04086121244898654,
+          "bootstrap_mean": 0.7751739313770618,
+          "bootstrap_median": 0.7766990291262136
+        },
+        "specificity": {
+          "point_estimate": 0.6256,
+          "ci_lower": 0.6084024148629125,
+          "ci_upper": 0.6428732725035728,
+          "std_error": 0.008759534979410042,
+          "bootstrap_mean": 0.625528430830778,
+          "bootstrap_median": 0.6256251254252454
+        },
+        "precision": {
+          "point_estimate": 0.04245524296675192,
+          "ci_lower": 0.03314857449015047,
+          "ci_upper": 0.051871143939459304,
+          "std_error": 0.004779073698725875,
+          "bootstrap_mean": 0.04233659353584484,
+          "bootstrap_median": 0.04228538915204923
+        },
+        "f1_score": {
+          "point_estimate": 0.08050436469447138,
+          "ci_lower": 0.06338949004463588,
+          "ci_upper": 0.09749131219717565,
+          "std_error": 0.00869155044195803,
+          "bootstrap_mean": 0.08024844642625358,
+          "bootstrap_median": 0.08011726223892396
+        },
+        "auroc": {
+          "point_estimate": 0.7628747663551402,
+          "ci_lower": 0.7159389730596049,
+          "ci_upper": 0.8075653643399482,
+          "std_error": 0.023550933742615167,
+          "bootstrap_mean": 0.7625445358401242,
+          "bootstrap_median": 0.7627431941754743
+        },
+        "auprc": {
+          "point_estimate": 0.07292979503842699,
+          "ci_lower": 0.05149480721382501,
+          "ci_upper": 0.11212468651524667,
+          "std_error": 0.015531524664577296,
+          "bootstrap_mean": 0.07751922693264059,
+          "bootstrap_median": 0.07625789150785972
+        },
+        "brier": {
+          "point_estimate": 0.020017644751766813,
+          "ci_lower": 0.01656055208197263,
+          "ci_upper": 0.023750543641274373,
+          "std_error": 0.001868785896281687,
+          "bootstrap_mean": 0.019974665860816653,
+          "bootstrap_median": 0.019959508993720013
+        },
+        "prevalence": {
+          "point_estimate": 0.02095163501076953,
+          "ci_lower": 0.017107100332704375,
+          "ci_upper": 0.025102341772735633,
+          "std_error": 0.0020804695635472286,
+          "bootstrap_mean": 0.0209034817739782,
+          "bootstrap_median": 0.020906263743595402
+        },
+        "auprc_lift": {
+          "point_estimate": 3.4808641426284734,
+          "ci_lower": 2.58229602391491,
+          "ci_upper": 5.311039334535213,
+          "std_error": 0.6808709960603341,
+          "bootstrap_mean": 3.7134580298587143,
+          "bootstrap_median": 3.6270600909211543
+        }
+      },
+      "confusion_matrix": {
+        "tp": 83,
+        "tn": 3128,
+        "fp": 1872,
+        "fn": 24
+      }
+    },
+    "6h_model": {
+      "model": "Temporal-Dynamics X-VitalGNN (6-Hour)",
+      "lookback_hours": 6,
+      "prediction_horizon_hours": 6,
+      "test_cohort": {
+        "unique_patients": 2109,
+        "total_windows": 11095,
+        "positive_windows": 121,
+        "negative_windows": 10974,
+        "prevalence": 0.010905813429472735
+      },
+      "bootstrap_parameters": {
+        "unit": "patient",
+        "iterations": 2000,
+        "random_seed": 42,
+        "invalid_replicates": 0,
+        "ci_method": "percentile_bootstrap_95"
+      },
+      "decision_threshold": 0.01,
+      "calibration_method": "Platt Scaling (Sigmoid)",
+      "metrics": {
+        "accuracy": {
+          "point_estimate": 0.6352410995944119,
+          "ci_lower": 0.619510155452439,
+          "ci_upper": 0.6513499455566786,
+          "std_error": 0.008052854741586353,
+          "bootstrap_mean": 0.6352145436288574,
+          "bootstrap_median": 0.6350698123834757
+        },
+        "sensitivity": {
+          "point_estimate": 0.6942148760330579,
+          "ci_lower": 0.6141637252240022,
+          "ci_upper": 0.7720755347593582,
+          "std_error": 0.04105465852859156,
+          "bootstrap_mean": 0.6942672656805532,
+          "bootstrap_median": 0.6949152542372882
+        },
+        "specificity": {
+          "point_estimate": 0.6345908511026062,
+          "ci_lower": 0.6187692698777861,
+          "ci_upper": 0.6507023053512001,
+          "std_error": 0.008123626501636585,
+          "bootstrap_mean": 0.6345643014790581,
+          "bootstrap_median": 0.6343307431369504
+        },
+        "precision": {
+          "point_estimate": 0.02051783097215437,
+          "ci_lower": 0.01609741261464392,
+          "ci_upper": 0.025130062300916557,
+          "std_error": 0.002328717161839023,
+          "bootstrap_mean": 0.020476451750430964,
+          "bootstrap_median": 0.020474817246894365
+        },
+        "f1_score": {
+          "point_estimate": 0.0398576512455516,
+          "ci_lower": 0.0313664558576382,
+          "ci_upper": 0.048642386793697166,
+          "std_error": 0.004428886974776115,
+          "bootstrap_mean": 0.03976936672078955,
+          "bootstrap_median": 0.0397796193374796
+        },
+        "auroc": {
+          "point_estimate": 0.7235268335223601,
+          "ci_lower": 0.6767321995332528,
+          "ci_upper": 0.7683759500945997,
+          "std_error": 0.023542832316606754,
+          "bootstrap_mean": 0.7239367009023122,
+          "bootstrap_median": 0.7243625524874069
+        },
+        "auprc": {
+          "point_estimate": 0.032049421558375944,
+          "ci_lower": 0.022842514805230463,
+          "ci_upper": 0.05261887392914268,
+          "std_error": 0.007818769163630602,
+          "bootstrap_mean": 0.0348148107840665,
+          "bootstrap_median": 0.03368177384063689
+        },
+        "brier": {
+          "point_estimate": 0.010727538943958823,
+          "ci_lower": 0.008917979696315375,
+          "ci_upper": 0.01263564994141022,
+          "std_error": 0.0009706630279971581,
+          "bootstrap_mean": 0.010699757310085689,
+          "bootstrap_median": 0.010702266143465674
+        },
+        "prevalence": {
+          "point_estimate": 0.010905813429472735,
+          "ci_lower": 0.009017925382963858,
+          "ci_upper": 0.012902170695477269,
+          "std_error": 0.0010238973135704601,
+          "bootstrap_mean": 0.010877680745988213,
+          "bootstrap_median": 0.010875378855410947
+        },
+        "auprc_lift": {
+          "point_estimate": 2.93874654702629,
+          "ci_lower": 2.2336363903571765,
+          "ci_upper": 4.848784948589532,
+          "std_error": 0.6829959881997539,
+          "bootstrap_mean": 3.2052806002342957,
+          "bootstrap_median": 3.0788659198736097
+        }
+      },
+      "confusion_matrix": {
+        "tp": 84,
+        "tn": 6964,
+        "fp": 4010,
+        "fn": 37
+      }
+    }
+  },
+  "comparison_table": {
+    "accuracy": {
+      "12h_point": 0.6287448599960838,
+      "12h_ci": [
+        0.6118419451758654,
+        0.6457036387434311
+      ],
+      "6h_point": 0.6352410995944119,
+      "6h_ci": [
+        0.619510155452439,
+        0.6513499455566786
+      ],
+      "delta_point": -0.006496239598328124
+    },
+    "sensitivity": {
+      "12h_point": 0.7757009345794392,
+      "12h_ci": [
+        0.6916647196261682,
+        0.8521930946291558
+      ],
+      "6h_point": 0.6942148760330579,
+      "6h_ci": [
+        0.6141637252240022,
+        0.7720755347593582
+      ],
+      "delta_point": 0.08148605854638136
+    },
+    "specificity": {
+      "12h_point": 0.6256,
+      "12h_ci": [
+        0.6084024148629125,
+        0.6428732725035728
+      ],
+      "6h_point": 0.6345908511026062,
+      "6h_ci": [
+        0.6187692698777861,
+        0.6507023053512001
+      ],
+      "delta_point": -0.008990851102606112
+    },
+    "precision": {
+      "12h_point": 0.04245524296675192,
+      "12h_ci": [
+        0.03314857449015047,
+        0.051871143939459304
+      ],
+      "6h_point": 0.02051783097215437,
+      "6h_ci": [
+        0.01609741261464392,
+        0.025130062300916557
+      ],
+      "delta_point": 0.021937411994597547
+    },
+    "f1_score": {
+      "12h_point": 0.08050436469447138,
+      "12h_ci": [
+        0.06338949004463588,
+        0.09749131219717565
+      ],
+      "6h_point": 0.0398576512455516,
+      "6h_ci": [
+        0.0313664558576382,
+        0.048642386793697166
+      ],
+      "delta_point": 0.04064671344891978
+    },
+    "auroc": {
+      "12h_point": 0.7628747663551402,
+      "12h_ci": [
+        0.7159389730596049,
+        0.8075653643399482
+      ],
+      "6h_point": 0.7235268335223601,
+      "6h_ci": [
+        0.6767321995332528,
+        0.7683759500945997
+      ],
+      "delta_point": 0.03934793283278004
+    },
+    "auprc": {
+      "12h_point": 0.07292979503842699,
+      "12h_ci": [
+        0.05149480721382501,
+        0.11212468651524667
+      ],
+      "6h_point": 0.032049421558375944,
+      "6h_ci": [
+        0.022842514805230463,
+        0.05261887392914268
+      ],
+      "delta_point": 0.040880373480051045
+    },
+    "brier": {
+      "12h_point": 0.020017644751766813,
+      "12h_ci": [
+        0.01656055208197263,
+        0.023750543641274373
+      ],
+      "6h_point": 0.010727538943958823,
+      "6h_ci": [
+        0.008917979696315375,
+        0.01263564994141022
+      ],
+      "delta_point": 0.00929010580780799
+    }
+  }
+}

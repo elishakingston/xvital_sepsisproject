@@ -1,0 +1,290 @@
+{
+  "12h": {
+    "xgboost": {
+      "high_accuracy": {
+        "mode": "high_accuracy",
+        "threshold": 0.7979396984924624,
+        "accuracy": 0.9855100841981594,
+        "accuracy_pct": "98.55%",
+        "sensitivity": 0.5887850467289719,
+        "sensitivity_pct": "58.88%",
+        "specificity": 0.994,
+        "specificity_pct": "99.40%",
+        "precision": 0.6774193548387096,
+        "precision_pct": "67.74%",
+        "f1_score": 0.63,
+        "auroc": 0.9704822429906541,
+        "auprc": 0.6292514138953379,
+        "auprc_lift": 30.033523091247577,
+        "brier_score": 0.0193349476903677,
+        "confusion_matrix": {
+          "TN": 4970,
+          "FP": 30,
+          "FN": 44,
+          "TP": 63
+        }
+      },
+      "balanced": {
+        "mode": "balanced",
+        "threshold": 0.54678391959799,
+        "accuracy": 0.9817897004112003,
+        "accuracy_pct": "98.18%",
+        "sensitivity": 0.7383177570093458,
+        "sensitivity_pct": "73.83%",
+        "specificity": 0.987,
+        "specificity_pct": "98.70%",
+        "precision": 0.5486111111111112,
+        "precision_pct": "54.86%",
+        "f1_score": 0.6294820717131474,
+        "auroc": 0.9704822429906541,
+        "auprc": 0.6292514138953379,
+        "auprc_lift": 30.033523091247577,
+        "brier_score": 0.0193349476903677,
+        "confusion_matrix": {
+          "TN": 4935,
+          "FP": 65,
+          "FN": 28,
+          "TP": 79
+        }
+      },
+      "high_sensitivity": {
+        "mode": "high_sensitivity",
+        "threshold": 0.3842713567839196,
+        "accuracy": 0.9733698844722929,
+        "accuracy_pct": "97.34%",
+        "sensitivity": 0.8037383177570093,
+        "sensitivity_pct": "80.37%",
+        "specificity": 0.977,
+        "specificity_pct": "97.70%",
+        "precision": 0.42786069651741293,
+        "precision_pct": "42.79%",
+        "f1_score": 0.5584415584415584,
+        "auroc": 0.9704822429906541,
+        "auprc": 0.6292514138953379,
+        "auprc_lift": 30.033523091247577,
+        "brier_score": 0.0193349476903677,
+        "confusion_matrix": {
+          "TN": 4885,
+          "FP": 115,
+          "FN": 21,
+          "TP": 86
+        }
+      }
+    },
+    "lightgbm": {
+      "high_accuracy": {
+        "mode": "high_accuracy",
+        "threshold": 0.8225628140703518,
+        "accuracy": 0.9849226551791659,
+        "accuracy_pct": "98.49%",
+        "sensitivity": 0.6074766355140186,
+        "sensitivity_pct": "60.75%",
+        "specificity": 0.993,
+        "specificity_pct": "99.30%",
+        "precision": 0.65,
+        "precision_pct": "65.00%",
+        "f1_score": 0.6280193236714976,
+        "auroc": 0.9596654205607477,
+        "auprc": 0.5960150953166033,
+        "auprc_lift": 28.447187773662556,
+        "brier_score": 0.021181038279644775,
+        "confusion_matrix": {
+          "TN": 4965,
+          "FP": 35,
+          "FN": 42,
+          "TP": 65
+        }
+      },
+      "balanced": {
+        "mode": "balanced",
+        "threshold": 0.8225628140703518,
+        "accuracy": 0.9849226551791659,
+        "accuracy_pct": "98.49%",
+        "sensitivity": 0.6074766355140186,
+        "sensitivity_pct": "60.75%",
+        "specificity": 0.993,
+        "specificity_pct": "99.30%",
+        "precision": 0.65,
+        "precision_pct": "65.00%",
+        "f1_score": 0.6280193236714976,
+        "auroc": 0.9596654205607477,
+        "auprc": 0.5960150953166033,
+        "auprc_lift": 28.447187773662556,
+        "brier_score": 0.021181038279644775,
+        "confusion_matrix": {
+          "TN": 4965,
+          "FP": 35,
+          "FN": 42,
+          "TP": 65
+        }
+      },
+      "high_sensitivity": {
+        "mode": "high_sensitivity",
+        "threshold": 0.37442211055276386,
+        "accuracy": 0.969453691012336,
+        "accuracy_pct": "96.95%",
+        "sensitivity": 0.8037383177570093,
+        "sensitivity_pct": "80.37%",
+        "specificity": 0.973,
+        "specificity_pct": "97.30%",
+        "precision": 0.3891402714932127,
+        "precision_pct": "38.91%",
+        "f1_score": 0.524390243902439,
+        "auroc": 0.9596654205607477,
+        "auprc": 0.5960150953166033,
+        "auprc_lift": 28.447187773662556,
+        "brier_score": 0.021181038279644775,
+        "confusion_matrix": {
+          "TN": 4865,
+          "FP": 135,
+          "FN": 21,
+          "TP": 86
+        }
+      }
+    }
+  },
+  "6h": {
+    "xgboost": {
+      "high_accuracy": {
+        "mode": "high_accuracy",
+        "threshold": 0.8619597989949749,
+        "accuracy": 0.9887336638125281,
+        "accuracy_pct": "98.87%",
+        "sensitivity": 0.4214876033057851,
+        "sensitivity_pct": "42.15%",
+        "specificity": 0.9949881538181156,
+        "specificity_pct": "99.50%",
+        "precision": 0.4811320754716981,
+        "precision_pct": "48.11%",
+        "f1_score": 0.44933920704845814,
+        "auroc": 0.8935432660518401,
+        "auprc": 0.31575913154697044,
+        "auprc_lift": 28.953285657137496,
+        "brier_score": 0.036807212978601456,
+        "confusion_matrix": {
+          "TN": 10919,
+          "FP": 55,
+          "FN": 70,
+          "TP": 51
+        }
+      },
+      "balanced": {
+        "mode": "balanced",
+        "threshold": 0.8619597989949749,
+        "accuracy": 0.9887336638125281,
+        "accuracy_pct": "98.87%",
+        "sensitivity": 0.4214876033057851,
+        "sensitivity_pct": "42.15%",
+        "specificity": 0.9949881538181156,
+        "specificity_pct": "99.50%",
+        "precision": 0.4811320754716981,
+        "precision_pct": "48.11%",
+        "f1_score": 0.44933920704845814,
+        "auroc": 0.8935432660518401,
+        "auprc": 0.31575913154697044,
+        "auprc_lift": 28.953285657137496,
+        "brier_score": 0.036807212978601456,
+        "confusion_matrix": {
+          "TN": 10919,
+          "FP": 55,
+          "FN": 70,
+          "TP": 51
+        }
+      },
+      "high_sensitivity": {
+        "mode": "high_sensitivity",
+        "threshold": 0.275929648241206,
+        "accuracy": 0.8853537629562866,
+        "accuracy_pct": "88.54%",
+        "sensitivity": 0.7355371900826446,
+        "sensitivity_pct": "73.55%",
+        "specificity": 0.8870056497175142,
+        "specificity_pct": "88.70%",
+        "precision": 0.06696764484574869,
+        "precision_pct": "6.70%",
+        "f1_score": 0.12275862068965518,
+        "auroc": 0.8935432660518401,
+        "auprc": 0.31575913154697044,
+        "auprc_lift": 28.953285657137496,
+        "brier_score": 0.036807212978601456,
+        "confusion_matrix": {
+          "TN": 9734,
+          "FP": 1240,
+          "FN": 32,
+          "TP": 89
+        }
+      }
+    },
+    "lightgbm": {
+      "high_accuracy": {
+        "mode": "high_accuracy",
+        "threshold": 0.8324120603015076,
+        "accuracy": 0.9890941865705273,
+        "accuracy_pct": "98.91%",
+        "sensitivity": 0.48760330578512395,
+        "sensitivity_pct": "48.76%",
+        "specificity": 0.9946236559139785,
+        "specificity_pct": "99.46%",
+        "precision": 0.5,
+        "precision_pct": "50.00%",
+        "f1_score": 0.49372384937238495,
+        "auroc": 0.886731523194568,
+        "auprc": 0.3416041510933926,
+        "auprc_lift": 31.323124432902404,
+        "brier_score": 0.03674273723784056,
+        "confusion_matrix": {
+          "TN": 10915,
+          "FP": 59,
+          "FN": 62,
+          "TP": 59
+        }
+      },
+      "balanced": {
+        "mode": "balanced",
+        "threshold": 0.8324120603015076,
+        "accuracy": 0.9890941865705273,
+        "accuracy_pct": "98.91%",
+        "sensitivity": 0.48760330578512395,
+        "sensitivity_pct": "48.76%",
+        "specificity": 0.9946236559139785,
+        "specificity_pct": "99.46%",
+        "precision": 0.5,
+        "precision_pct": "50.00%",
+        "f1_score": 0.49372384937238495,
+        "auroc": 0.886731523194568,
+        "auprc": 0.3416041510933926,
+        "auprc_lift": 31.323124432902404,
+        "brier_score": 0.03674273723784056,
+        "confusion_matrix": {
+          "TN": 10915,
+          "FP": 59,
+          "FN": 62,
+          "TP": 59
+        }
+      },
+      "high_sensitivity": {
+        "mode": "high_sensitivity",
+        "threshold": 0.2020603015075377,
+        "accuracy": 0.8258675078864354,
+        "accuracy_pct": "82.59%",
+        "sensitivity": 0.768595041322314,
+        "sensitivity_pct": "76.86%",
+        "specificity": 0.8264989976307636,
+        "specificity_pct": "82.65%",
+        "precision": 0.04656985478217326,
+        "precision_pct": "4.66%",
+        "f1_score": 0.08781869688385269,
+        "auroc": 0.886731523194568,
+        "auprc": 0.3416041510933926,
+        "auprc_lift": 31.323124432902404,
+        "brier_score": 0.03674273723784056,
+        "confusion_matrix": {
+          "TN": 9070,
+          "FP": 1904,
+          "FN": 28,
+          "TP": 93
+        }
+      }
+    }
+  }
+}

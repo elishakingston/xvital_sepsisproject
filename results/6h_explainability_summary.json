@@ -1,0 +1,104 @@
+{
+  "positive_case": {
+    "patient_id": 188,
+    "risk_probability": 0.4135175943374634,
+    "alert_status": "HIGH RISK (Early Sepsis Warning - 6h Lead Time)",
+    "top_nodes": [
+      {
+        "Rank": 1,
+        "Time": "T-10h",
+        "Vital Sign": "SBP",
+        "Node Importance": "0.1060"
+      },
+      {
+        "Rank": 2,
+        "Time": "T-9h",
+        "Vital Sign": "SBP",
+        "Node Importance": "0.1055"
+      },
+      {
+        "Rank": 3,
+        "Time": "T-11h",
+        "Vital Sign": "SBP",
+        "Node Importance": "0.0997"
+      },
+      {
+        "Rank": 4,
+        "Time": "T-10h",
+        "Vital Sign": "Resp",
+        "Node Importance": "0.0906"
+      },
+      {
+        "Rank": 5,
+        "Time": "T-11h",
+        "Vital Sign": "Resp",
+        "Node Importance": "0.0407"
+      }
+    ],
+    "feature_importance": {
+      "Normalized Vital Value": 0.19783183932304382,
+      "Missingness Mask": 0.4064437747001648,
+      "Temporal Coordinate": 0.052328187972307205,
+      "Temporal Delta": 0.04166918620467186,
+      "Vital Identity: HR": 0.009181728586554527,
+      "Vital Identity: O2Sat": 0.03759140893816948,
+      "Vital Identity: Temp": 0.018658172339200974,
+      "Vital Identity: SBP": 0.151203915476799,
+      "Vital Identity: MAP": 0.012008466757833958,
+      "Vital Identity: DBP": 0.0249781534075737,
+      "Vital Identity: Resp": 0.04810519143939018
+    },
+    "natural_language_explanation": "High-risk sepsis alert (Risk Probability: 41.35%). Strongest model contributions came from SBP at T-10h (attribution: 0.1060) and SBP at T-9h (attribution: 0.1055)."
+  },
+  "negative_case": {
+    "patient_id": 2,
+    "risk_probability": 0.20918959379196167,
+    "alert_status": "LOW RISK (Physiologically Stable Control)",
+    "top_nodes": [
+      {
+        "Rank": 1,
+        "Time": "T-10h",
+        "Vital Sign": "SBP",
+        "Node Importance": "0.2441"
+      },
+      {
+        "Rank": 2,
+        "Time": "T-10h",
+        "Vital Sign": "Temp",
+        "Node Importance": "0.0687"
+      },
+      {
+        "Rank": 3,
+        "Time": "T-11h",
+        "Vital Sign": "SBP",
+        "Node Importance": "0.0602"
+      },
+      {
+        "Rank": 4,
+        "Time": "T-10h",
+        "Vital Sign": "O2Sat",
+        "Node Importance": "0.0541"
+      },
+      {
+        "Rank": 5,
+        "Time": "T-10h",
+        "Vital Sign": "Resp",
+        "Node Importance": "0.0483"
+      }
+    ],
+    "feature_importance": {
+      "Normalized Vital Value": 0.16229280829429626,
+      "Missingness Mask": 0.4393927752971649,
+      "Temporal Coordinate": 0.04134624823927879,
+      "Temporal Delta": 0.04673696681857109,
+      "Vital Identity: HR": 0.013952547684311867,
+      "Vital Identity: O2Sat": 0.0439179353415966,
+      "Vital Identity: Temp": 0.04380945861339569,
+      "Vital Identity: SBP": 0.11487650871276855,
+      "Vital Identity: MAP": 0.017908694222569466,
+      "Vital Identity: DBP": 0.02217135950922966,
+      "Vital Identity: Resp": 0.05359464883804321
+    },
+    "natural_language_explanation": "Low-risk stable profile (Risk Probability: 20.92%). Physiological vitals remained within baseline patterns across the 6-hour observation window."
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "T-11h": {
+    "time_label": "T-11h",
+    "time_index": 0,
+    "total_attribution": 0.21887121256440878,
+    "relative_attribution": 0.21887120726457668,
+    "percentage": 21.89,
+    "vital_count": 7,
+    "leading_vital": "SBP",
+    "leading_vital_attribution": 0.05151132866740227,
+    "description": "Observation at T-11h contributed 21.89% to the prediction (led by SBP)."
+  },
+  "T-10h": {
+    "time_label": "T-10h",
+    "time_index": 1,
+    "total_attribution": 0.28903708420693874,
+    "relative_attribution": 0.28903707720808314,
+    "percentage": 28.9,
+    "vital_count": 7,
+    "leading_vital": "SBP",
+    "leading_vital_attribution": 0.11036479473114014,
+    "description": "Observation at T-10h contributed 28.90% to the prediction (led by SBP)."
+  },
+  "T-9h": {
+    "time_label": "T-9h",
+    "time_index": 2,
+    "total_attribution": 0.134682840667665,
+    "relative_attribution": 0.13468283740640266,
+    "percentage": 13.47,
+    "vital_count": 7,
+    "leading_vital": "SBP",
+    "leading_vital_attribution": 0.05390673130750656,
+    "description": "Observation at T-9h contributed 13.47% to the prediction (led by SBP)."
+  },
+  "T-8h": {
+    "time_label": "T-8h",
+    "time_index": 3,
+    "total_attribution": 0.10094299353659153,
+    "relative_attribution": 0.10094299109231888,
+    "percentage": 10.09,
+    "vital_count": 7,
+    "leading_vital": "SBP",
+    "leading_vital_attribution": 0.03167581558227539,
+    "description": "Observation at T-8h contributed 10.09% to the prediction (led by SBP)."
+  },
+  "T-7h": {
+    "time_label": "T-7h",
+    "time_index": 4,
+    "total_attribution": 0.16295269969850779,
+    "relative_attribution": 0.16295269575270815,
+    "percentage": 16.3,
+    "vital_count": 7,
+    "leading_vital": "SBP",
+    "leading_vital_attribution": 0.06685162335634232,
+    "description": "Observation at T-7h contributed 16.30% to the prediction (led by SBP)."
+  },
+  "T-6h": {
+    "time_label": "T-6h",
+    "time_index": 5,
+    "total_attribution": 0.0935131935402751,
+    "relative_attribution": 0.0935131912759105,
+    "percentage": 9.35,
+    "vital_count": 7,
+    "leading_vital": "SBP",
+    "leading_vital_attribution": 0.029588516801595688,
+    "description": "Observation at T-6h contributed 9.35% to the prediction (led by SBP)."
+  }
+}

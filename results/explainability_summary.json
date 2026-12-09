@@ -1,0 +1,206 @@
+{
+  "positive_case": {
+    "patient_id": 188,
+    "risk_probability": 0.45474231243133545,
+    "alert_status": "HIGH RISK (Early Sepsis Warning)",
+    "prediction_horizon_hours": 6,
+    "top_contributing_nodes": [
+      {
+        "Rank": 1,
+        "Node Index": 15,
+        "Time": "T-15h",
+        "Vital Sign": "O2Sat",
+        "Node Importance": "0.0581"
+      },
+      {
+        "Rank": 2,
+        "Node Index": 37,
+        "Time": "T-12h",
+        "Vital Sign": "Temp",
+        "Node Importance": "0.0517"
+      },
+      {
+        "Rank": 3,
+        "Node Index": 31,
+        "Time": "T-13h",
+        "Vital Sign": "SBP",
+        "Node Importance": "0.0423"
+      },
+      {
+        "Rank": 4,
+        "Node Index": 62,
+        "Time": "T-9h",
+        "Vital Sign": "Resp",
+        "Node Importance": "0.0412"
+      },
+      {
+        "Rank": 5,
+        "Node Index": 28,
+        "Time": "T-13h",
+        "Vital Sign": "HR",
+        "Node Importance": "0.0395"
+      }
+    ],
+    "top_contributing_edges": [
+      {
+        "Rank": 1,
+        "Source": "HR_T-17h (Node 0)",
+        "Target": "HR_T-16h (Node 7)",
+        "Edge Type": "Temporal (Type 0)",
+        "Relationship": "HR (T-17h) <-> HR (T-16h)",
+        "Importance": "0.0030"
+      },
+      {
+        "Rank": 2,
+        "Source": "HR_T-16h (Node 7)",
+        "Target": "HR_T-15h (Node 14)",
+        "Edge Type": "Temporal (Type 0)",
+        "Relationship": "HR (T-16h) <-> HR (T-15h)",
+        "Importance": "0.0030"
+      },
+      {
+        "Rank": 3,
+        "Source": "HR_T-15h (Node 14)",
+        "Target": "HR_T-14h (Node 21)",
+        "Edge Type": "Temporal (Type 0)",
+        "Relationship": "HR (T-15h) <-> HR (T-14h)",
+        "Importance": "0.0030"
+      },
+      {
+        "Rank": 4,
+        "Source": "HR_T-14h (Node 21)",
+        "Target": "HR_T-13h (Node 28)",
+        "Edge Type": "Temporal (Type 0)",
+        "Relationship": "HR (T-14h) <-> HR (T-13h)",
+        "Importance": "0.0030"
+      },
+      {
+        "Rank": 5,
+        "Source": "HR_T-13h (Node 28)",
+        "Target": "HR_T-12h (Node 35)",
+        "Edge Type": "Temporal (Type 0)",
+        "Relationship": "HR (T-13h) <-> HR (T-12h)",
+        "Importance": "0.0030"
+      }
+    ],
+    "feature_importance": {
+      "Normalized Vital Value": 0.19019056856632233,
+      "Missingness Mask": 0.29030641913414,
+      "Temporal Coordinate": 0.1505431979894638,
+      "Temporal Delta": 0.0900125652551651,
+      "Vital Identity: HR": 0.03949548304080963,
+      "Vital Identity: O2Sat": 0.035555291920900345,
+      "Vital Identity: Temp": 0.0595993846654892,
+      "Vital Identity: SBP": 0.02985544502735138,
+      "Vital Identity: MAP": 0.007941869087517262,
+      "Vital Identity: DBP": 0.02179141156375408,
+      "Vital Identity: Resp": 0.08470834791660309
+    },
+    "natural_language_explanation": "High-risk sepsis alert (Risk Probability: 45.47%). The strongest model contributions came from O2Sat at T-15h (Attribution: 0.0581), Temp at T-12h (Attribution: 0.0517), and SBP at T-13h (Attribution: 0.0423)."
+  },
+  "negative_case": {
+    "patient_id": 19,
+    "risk_probability": 0.2908340096473694,
+    "alert_status": "LOW RISK (Stable Control)",
+    "prediction_horizon_hours": 6,
+    "top_contributing_nodes": [
+      {
+        "Rank": 1,
+        "Node Index": 46,
+        "Time": "T-11h",
+        "Vital Sign": "MAP",
+        "Node Importance": "0.0853"
+      },
+      {
+        "Rank": 2,
+        "Node Index": 10,
+        "Time": "T-16h",
+        "Vital Sign": "SBP",
+        "Node Importance": "0.0789"
+      },
+      {
+        "Rank": 3,
+        "Node Index": 7,
+        "Time": "T-16h",
+        "Vital Sign": "HR",
+        "Node Importance": "0.0641"
+      },
+      {
+        "Rank": 4,
+        "Node Index": 13,
+        "Time": "T-16h",
+        "Vital Sign": "Resp",
+        "Node Importance": "0.0590"
+      },
+      {
+        "Rank": 5,
+        "Node Index": 39,
+        "Time": "T-12h",
+        "Vital Sign": "MAP",
+        "Node Importance": "0.0534"
+      }
+    ],
+    "top_contributing_edges": [
+      {
+        "Rank": 1,
+        "Source": "HR_T-17h (Node 0)",
+        "Target": "HR_T-16h (Node 7)",
+        "Edge Type": "Temporal (Type 0)",
+        "Relationship": "HR (T-17h) <-> HR (T-16h)",
+        "Importance": "0.0030"
+      },
+      {
+        "Rank": 2,
+        "Source": "HR_T-16h (Node 7)",
+        "Target": "HR_T-15h (Node 14)",
+        "Edge Type": "Temporal (Type 0)",
+        "Relationship": "HR (T-16h) <-> HR (T-15h)",
+        "Importance": "0.0030"
+      },
+      {
+        "Rank": 3,
+        "Source": "HR_T-15h (Node 14)",
+        "Target": "HR_T-14h (Node 21)",
+        "Edge Type": "Temporal (Type 0)",
+        "Relationship": "HR (T-15h) <-> HR (T-14h)",
+        "Importance": "0.0030"
+      },
+      {
+        "Rank": 4,
+        "Source": "HR_T-14h (Node 21)",
+        "Target": "HR_T-13h (Node 28)",
+        "Edge Type": "Temporal (Type 0)",
+        "Relationship": "HR (T-14h) <-> HR (T-13h)",
+        "Importance": "0.0030"
+      },
+      {
+        "Rank": 5,
+        "Source": "HR_T-13h (Node 28)",
+        "Target": "HR_T-12h (Node 35)",
+        "Edge Type": "Temporal (Type 0)",
+        "Relationship": "HR (T-13h) <-> HR (T-12h)",
+        "Importance": "0.0030"
+      }
+    ],
+    "feature_importance": {
+      "Normalized Vital Value": 0.15148961544036865,
+      "Missingness Mask": 0.4155149459838867,
+      "Temporal Coordinate": 0.04620450735092163,
+      "Temporal Delta": 0.13960637152194977,
+      "Vital Identity: HR": 0.02102193422615528,
+      "Vital Identity: O2Sat": 0.025269705802202225,
+      "Vital Identity: Temp": 0.02277224138379097,
+      "Vital Identity: SBP": 0.05492045730352402,
+      "Vital Identity: MAP": 0.028732575476169586,
+      "Vital Identity: DBP": 0.031040579080581665,
+      "Vital Identity: Resp": 0.06342713534832001
+    },
+    "natural_language_explanation": "Low-risk stable profile (Risk Probability: 29.08%). Model representations remained below the 0.36 alert threshold with physiological vital values aligning with stable training distributions."
+  },
+  "validation_checks": {
+    "prediction_preservation": "PASSED (Zero probability drift)",
+    "future_data_leakage": "NONE (T-5h to T_onset strictly excluded)",
+    "feature_leakage": "NONE (No Patient_ID or SepsisLabel in node features)",
+    "attribution_dimensions": "84 nodes, 11 features, 658 directed edge pairs"
+  }
+}

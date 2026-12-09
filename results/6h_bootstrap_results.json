@@ -1,0 +1,109 @@
+{
+  "model": "Temporal-Dynamics X-VitalGNN (6-Hour)",
+  "lookback_hours": 6,
+  "prediction_horizon_hours": 6,
+  "test_cohort": {
+    "unique_patients": 2109,
+    "total_windows": 11095,
+    "positive_windows": 121,
+    "negative_windows": 10974,
+    "prevalence": 0.010905813429472735
+  },
+  "bootstrap_parameters": {
+    "unit": "patient",
+    "iterations": 2000,
+    "random_seed": 42,
+    "invalid_replicates": 0,
+    "ci_method": "percentile_bootstrap_95"
+  },
+  "decision_threshold": 0.01,
+  "calibration_method": "Platt Scaling (Sigmoid)",
+  "metrics": {
+    "accuracy": {
+      "point_estimate": 0.6352410995944119,
+      "ci_lower": 0.619510155452439,
+      "ci_upper": 0.6513499455566786,
+      "std_error": 0.008052854741586353,
+      "bootstrap_mean": 0.6352145436288574,
+      "bootstrap_median": 0.6350698123834757
+    },
+    "sensitivity": {
+      "point_estimate": 0.6942148760330579,
+      "ci_lower": 0.6141637252240022,
+      "ci_upper": 0.7720755347593582,
+      "std_error": 0.04105465852859156,
+      "bootstrap_mean": 0.6942672656805532,
+      "bootstrap_median": 0.6949152542372882
+    },
+    "specificity": {
+      "point_estimate": 0.6345908511026062,
+      "ci_lower": 0.6187692698777861,
+      "ci_upper": 0.6507023053512001,
+      "std_error": 0.008123626501636585,
+      "bootstrap_mean": 0.6345643014790581,
+      "bootstrap_median": 0.6343307431369504
+    },
+    "precision": {
+      "point_estimate": 0.02051783097215437,
+      "ci_lower": 0.01609741261464392,
+      "ci_upper": 0.025130062300916557,
+      "std_error": 0.002328717161839023,
+      "bootstrap_mean": 0.020476451750430964,
+      "bootstrap_median": 0.020474817246894365
+    },
+    "f1_score": {
+      "point_estimate": 0.0398576512455516,
+      "ci_lower": 0.0313664558576382,
+      "ci_upper": 0.048642386793697166,
+      "std_error": 0.004428886974776115,
+      "bootstrap_mean": 0.03976936672078955,
+      "bootstrap_median": 0.0397796193374796
+    },
+    "auroc": {
+      "point_estimate": 0.7235268335223601,
+      "ci_lower": 0.6767321995332528,
+      "ci_upper": 0.7683759500945997,
+      "std_error": 0.023542832316606754,
+      "bootstrap_mean": 0.7239367009023122,
+      "bootstrap_median": 0.7243625524874069
+    },
+    "auprc": {
+      "point_estimate": 0.032049421558375944,
+      "ci_lower": 0.022842514805230463,
+      "ci_upper": 0.05261887392914268,
+      "std_error": 0.007818769163630602,
+      "bootstrap_mean": 0.0348148107840665,
+      "bootstrap_median": 0.03368177384063689
+    },
+    "brier": {
+      "point_estimate": 0.010727538943958823,
+      "ci_lower": 0.008917979696315375,
+      "ci_upper": 0.01263564994141022,
+      "std_error": 0.0009706630279971581,
+      "bootstrap_mean": 0.010699757310085689,
+      "bootstrap_median": 0.010702266143465674
+    },
+    "prevalence": {
+      "point_estimate": 0.010905813429472735,
+      "ci_lower": 0.009017925382963858,
+      "ci_upper": 0.012902170695477269,
+      "std_error": 0.0010238973135704601,
+      "bootstrap_mean": 0.010877680745988213,
+      "bootstrap_median": 0.010875378855410947
+    },
+    "auprc_lift": {
+      "point_estimate": 2.93874654702629,
+      "ci_lower": 2.2336363903571765,
+      "ci_upper": 4.848784948589532,
+      "std_error": 0.6829959881997539,
+      "bootstrap_mean": 3.2052806002342957,
+      "bootstrap_median": 3.0788659198736097
+    }
+  },
+  "confusion_matrix": {
+    "tp": 84,
+    "tn": 6964,
+    "fp": 4010,
+    "fn": 37
+  }
+}

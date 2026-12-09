@@ -1,0 +1,58 @@
+{
+  "HR": {
+    "vital_sign": "HR",
+    "perturbation_applied": "+5.0 bpm",
+    "mean_absolute_probability_change": 0.0027,
+    "max_absolute_probability_change": 0.007,
+    "mean_signed_probability_shift": -0.0002,
+    "stability_status": "Stable Response (< 0.05 mean shift)"
+  },
+  "O2Sat": {
+    "vital_sign": "O2Sat",
+    "perturbation_applied": "-2.0 %",
+    "mean_absolute_probability_change": 0.0043,
+    "max_absolute_probability_change": 0.0113,
+    "mean_signed_probability_shift": -0.0036,
+    "stability_status": "Stable Response (< 0.05 mean shift)"
+  },
+  "Temp": {
+    "vital_sign": "Temp",
+    "perturbation_applied": "+0.5 degC",
+    "mean_absolute_probability_change": 0.0162,
+    "max_absolute_probability_change": 0.0288,
+    "mean_signed_probability_shift": 0.0153,
+    "stability_status": "Stable Response (< 0.05 mean shift)"
+  },
+  "SBP": {
+    "vital_sign": "SBP",
+    "perturbation_applied": "-10.0 mmHg",
+    "mean_absolute_probability_change": 0.0032,
+    "max_absolute_probability_change": 0.0068,
+    "mean_signed_probability_shift": 0.0013,
+    "stability_status": "Stable Response (< 0.05 mean shift)"
+  },
+  "MAP": {
+    "vital_sign": "MAP",
+    "perturbation_applied": "-5.0 mmHg",
+    "mean_absolute_probability_change": 0.0028,
+    "max_absolute_probability_change": 0.0092,
+    "mean_signed_probability_shift": 0.0019,
+    "stability_status": "Stable Response (< 0.05 mean shift)"
+  },
+  "DBP": {
+    "vital_sign": "DBP",
+    "perturbation_applied": "-5.0 mmHg",
+    "mean_absolute_probability_change": 0.0022,
+    "max_absolute_probability_change": 0.0086,
+    "mean_signed_probability_shift": -0.0,
+    "stability_status": "Stable Response (< 0.05 mean shift)"
+  },
+  "Resp": {
+    "vital_sign": "Resp",
+    "perturbation_applied": "+2.0 breaths/min",
+    "mean_absolute_probability_change": 0.015,
+    "max_absolute_probability_change": 0.0291,
+    "mean_signed_probability_shift": 0.015,
+    "stability_status": "Stable Response (< 0.05 mean shift)"
+  }
+}

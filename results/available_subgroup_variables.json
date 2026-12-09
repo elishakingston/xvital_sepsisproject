@@ -1,0 +1,221 @@
+{
+  "total_dataset_rows": 546123,
+  "total_columns_in_csv": 44,
+  "all_csv_columns": [
+    "Unnamed: 0",
+    "Hour",
+    "HR",
+    "O2Sat",
+    "Temp",
+    "SBP",
+    "MAP",
+    "DBP",
+    "Resp",
+    "EtCO2",
+    "BaseExcess",
+    "HCO3",
+    "FiO2",
+    "pH",
+    "PaCO2",
+    "SaO2",
+    "AST",
+    "BUN",
+    "Alkalinephos",
+    "Calcium",
+    "Chloride",
+    "Creatinine",
+    "Bilirubin_direct",
+    "Glucose",
+    "Lactate",
+    "Magnesium",
+    "Phosphate",
+    "Potassium",
+    "Bilirubin_total",
+    "TroponinI",
+    "Hct",
+    "Hgb",
+    "PTT",
+    "WBC",
+    "Fibrinogen",
+    "Platelets",
+    "Age",
+    "Gender",
+    "Unit1",
+    "Unit2",
+    "HospAdmTime",
+    "ICULOS",
+    "SepsisLabel",
+    "Patient_ID"
+  ],
+  "available_variables": {
+    "Age": {
+      "available": true,
+      "category": "Demographic",
+      "dtype": "float64",
+      "total_entries": 546123,
+      "missing_count": 1,
+      "missing_percentage": 0.0,
+      "unique_categories_or_values": 5408
+    },
+    "Gender": {
+      "available": true,
+      "category": "Demographic / Sex",
+      "dtype": "float64",
+      "total_entries": 546123,
+      "missing_count": 1,
+      "missing_percentage": 0.0,
+      "unique_categories_or_values": 2
+    },
+    "Unit1": {
+      "available": true,
+      "category": "Clinical Unit / MICU",
+      "dtype": "float64",
+      "total_entries": 546123,
+      "missing_count": 271415,
+      "missing_percentage": 49.7,
+      "unique_categories_or_values": 2
+    },
+    "Unit2": {
+      "available": true,
+      "category": "Clinical Unit / SICU",
+      "dtype": "float64",
+      "total_entries": 546123,
+      "missing_count": 271415,
+      "missing_percentage": 49.7,
+      "unique_categories_or_values": 2
+    },
+    "Patient_ID": {
+      "available": true,
+      "category": "Identifier",
+      "dtype": "float64",
+      "total_entries": 546123,
+      "missing_count": 1,
+      "missing_percentage": 0.0,
+      "unique_categories_or_values": 14057
+    },
+    "SepsisLabel": {
+      "available": true,
+      "category": "Ground Truth Target",
+      "dtype": "float64",
+      "total_entries": 546123,
+      "missing_count": 1,
+      "missing_percentage": 0.0,
+      "unique_categories_or_values": 2
+    },
+    "Hour": {
+      "available": true,
+      "category": "Temporal Index",
+      "dtype": "int64",
+      "total_entries": 546123,
+      "missing_count": 0,
+      "missing_percentage": 0.0,
+      "unique_categories_or_values": 336
+    },
+    "ICULOS": {
+      "available": true,
+      "category": "Temporal Index",
+      "dtype": "float64",
+      "total_entries": 546123,
+      "missing_count": 1,
+      "missing_percentage": 0.0,
+      "unique_categories_or_values": 336
+    },
+    "HR": {
+      "available": true,
+      "category": "Vital Sign",
+      "dtype": "float64",
+      "total_entries": 546123,
+      "missing_count": 42123,
+      "missing_percentage": 7.71,
+      "unique_categories_or_values": 314
+    },
+    "O2Sat": {
+      "available": true,
+      "category": "Vital Sign",
+      "dtype": "float64",
+      "total_entries": 546123,
+      "missing_count": 65804,
+      "missing_percentage": 12.05,
+      "unique_categories_or_values": 139
+    },
+    "Temp": {
+      "available": true,
+      "category": "Vital Sign",
+      "dtype": "float64",
+      "total_entries": 546123,
+      "missing_count": 361612,
+      "missing_percentage": 66.21,
+      "unique_categories_or_values": 548
+    },
+    "SBP": {
+      "available": true,
+      "category": "Vital Sign",
+      "dtype": "float64",
+      "total_entries": 546123,
+      "missing_count": 83203,
+      "missing_percentage": 15.24,
+      "unique_categories_or_values": 715
+    },
+    "MAP": {
+      "available": true,
+      "category": "Vital Sign",
+      "dtype": "float64",
+      "total_entries": 546123,
+      "missing_count": 55596,
+      "missing_percentage": 10.18,
+      "unique_categories_or_values": 856
+    },
+    "DBP": {
+      "available": true,
+      "category": "Vital Sign",
+      "dtype": "float64",
+      "total_entries": 546123,
+      "missing_count": 261452,
+      "missing_percentage": 47.87,
+      "unique_categories_or_values": 380
+    },
+    "Resp": {
+      "available": true,
+      "category": "Vital Sign",
+      "dtype": "float64",
+      "total_entries": 546123,
+      "missing_count": 53448,
+      "missing_percentage": 9.79,
+      "unique_categories_or_values": 187
+    }
+  },
+  "unavailable_variables": {
+    "Race": {
+      "available": false,
+      "category": "Demographic",
+      "status": "NOT AVAILABLE \u2014 VARIABLE NOT PRESENT"
+    },
+    "Ethnicity": {
+      "available": false,
+      "category": "Demographic",
+      "status": "NOT AVAILABLE \u2014 VARIABLE NOT PRESENT"
+    },
+    "Insurance_Type": {
+      "available": false,
+      "category": "Socioeconomic",
+      "status": "NOT AVAILABLE \u2014 VARIABLE NOT PRESENT"
+    },
+    "SOFA_Score": {
+      "available": false,
+      "category": "Acuity Score",
+      "status": "NOT AVAILABLE \u2014 VARIABLE NOT PRESENT"
+    },
+    "APACHE_Score": {
+      "available": false,
+      "category": "Acuity Score",
+      "status": "NOT AVAILABLE \u2014 VARIABLE NOT PRESENT"
+    }
+  },
+  "subgroup_feasibility": {
+    "age_subgroup_analysis_feasible": true,
+    "sex_subgroup_analysis_feasible": true,
+    "icu_unit_subgroup_analysis_feasible": true,
+    "race_ethnicity_subgroup_feasible": false,
+    "insurance_subgroup_feasible": false
+  }
+}

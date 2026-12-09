@@ -1,0 +1,60 @@
+{
+  "training": {
+    "best_epoch": 10,
+    "training_time_seconds": 1255.9344708919525,
+    "device": "cpu",
+    "trainable_parameters": 22849,
+    "val_auroc": 0.7586374609485942,
+    "val_auprc": 0.08445776471022858,
+    "locked_threshold": 0.36,
+    "val_sensitivity": 0.7678571428571429,
+    "val_specificity": 0.5992047713717694,
+    "val_precision": 0.04091341579448145,
+    "val_f1": 0.07768744354110207
+  },
+  "test_evaluation": {
+    "accuracy": 0.6028163580246914,
+    "sensitivity": 0.7876106194690266,
+    "specificity": 0.5986984815618221,
+    "precision": 0.04190207156308851,
+    "f1_score": 0.07957085382208315,
+    "auroc": 0.7517464394971929,
+    "auprc": 0.0652491170027705,
+    "prevalence": 0.02179783950617284,
+    "confusion_matrix": {
+      "tp": 89,
+      "tn": 3036,
+      "fp": 2035,
+      "fn": 24
+    }
+  },
+  "benchmarks": {
+    "baseline_6h": {
+      "accuracy": 0.6211,
+      "sensitivity": 0.7344,
+      "specificity": 0.6198,
+      "precision": 0.022,
+      "f1": 0.0427,
+      "auroc": 0.717,
+      "auprc": 0.0365
+    },
+    "previous_12h": {
+      "accuracy": 0.6534,
+      "sensitivity": 0.6949,
+      "specificity": 0.6525,
+      "precision": 0.0451,
+      "f1": 0.0847,
+      "auroc": 0.7454,
+      "auprc": 0.0768
+    },
+    "current_final_12h": {
+      "accuracy": 0.6028163580246914,
+      "sensitivity": 0.7876106194690266,
+      "specificity": 0.5986984815618221,
+      "precision": 0.04190207156308851,
+      "f1": 0.07957085382208315,
+      "auroc": 0.7517464394971929,
+      "auprc": 0.0652491170027705
+    }
+  }
+}

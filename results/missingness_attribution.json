@@ -1,0 +1,9 @@
+{
+  "total_measurements": 84,
+  "observed_measurements": 69,
+  "missing_measurements": 15,
+  "missingness_percentage": 17.86,
+  "missingness_mask_attribution_weight": 0.3753708302974701,
+  "missingness_mask_attribution_percentage": 37.54,
+  "clinical_interpretation": "The model assigned attribution to missingness patterns in these observations. Missing measurements were handled by the production preprocessing pipeline without asserting physiological causation."
+}

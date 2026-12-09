@@ -1,0 +1,37 @@
+{
+  "model_name": "Temporal-Dynamics X-VitalGNN (6-Hour Production)",
+  "lookback_hours": 6,
+  "prediction_horizon_hours": 6,
+  "graph_nodes": 42,
+  "node_features": 11,
+  "undirected_edges": 161,
+  "directed_edges": 322,
+  "best_epoch": 9,
+  "training_time_seconds": 76666.51587247849,
+  "locked_threshold": 0.3,
+  "validation_performance": {
+    "val_auroc": 0.7399785744000725,
+    "val_auprc": 0.0342168467386096,
+    "val_sensitivity": 0.7716535433070866,
+    "val_specificity": 0.607993430057487,
+    "val_precision": 0.02230314064633591,
+    "val_f1": 0.043353240433532406
+  },
+  "final_test_evaluation": {
+    "accuracy": 0.595662347012239,
+    "sensitivity": 0.703125,
+    "specificity": 0.5944100509832484,
+    "precision": 0.019801980198019802,
+    "f1_score": 0.03851915257864327,
+    "auroc": 0.7057122149262562,
+    "auprc": 0.037633672808160525,
+    "prevalence": 0.011519078473722102,
+    "auprc_lift": 3.267073220658436,
+    "confusion_matrix": {
+      "tp": 90,
+      "tn": 6529,
+      "fp": 4455,
+      "fn": 38
+    }
+  }
+}

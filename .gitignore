@@ -1,0 +1,59 @@
+# ==============================================================================
+# X-VitalGNN Research Repository .gitignore
+# Designed to exclude ONLY restricted datasets, caches, temp files, IDE/OS junk,
+# and secrets while preserving all small source, config, CSV, JSON, PNG, model,
+# and documentation files.
+# ==============================================================================
+
+# --- Restricted Clinical Datasets (PhysioNet / CinC Challenge 2019) ---
+/Dataset.csv
+*.psv
+
+# --- Microsoft Office / Temporary Lock & Swap Files ---
+/~$*
+~$*
+*.tmp
+*.bak
+*.swp
+*.swo
+
+# --- Python Caches & Bytecode ---
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# --- Virtual Environments & Node Dependency Caches ---
+.venv/
+venv/
+env/
+ENV/
+.conda/
+node_modules/
+
+# --- Credentials, API Keys & Environment Secrets ---
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+.git-credentials
+*secret*.json
+*credentials*.json
+
+# --- IDE & Operating System Artifacts ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+
+# --- Runtime Logs (keep saved experimental PNG/CSV/JSON results!) ---
+uvicorn*.log
+*.pid
+

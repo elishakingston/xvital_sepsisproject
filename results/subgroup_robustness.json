@@ -1,0 +1,143 @@
+{
+  "age_subgroups": {
+    "Age 50-64 (Middle-Aged)": {
+      "total_samples": 1440,
+      "positive_cases": 31,
+      "negative_cases": 1409,
+      "accuracy": 0.6375,
+      "sensitivity": 0.8065,
+      "specificity": 0.6338,
+      "precision": 0.0462,
+      "f1_score": 0.0874,
+      "auroc": 0.7978,
+      "auprc": 0.1748,
+      "brier_score": 0.01992,
+      "ece": 0.007401,
+      "patient_count": 577
+    },
+    "Age 65-74 (Older Adults)": {
+      "total_samples": 1168,
+      "positive_cases": 24,
+      "negative_cases": 1144,
+      "accuracy": 0.5976,
+      "sensitivity": 0.8333,
+      "specificity": 0.5927,
+      "precision": 0.0412,
+      "f1_score": 0.0784,
+      "auroc": 0.8076,
+      "auprc": 0.1518,
+      "brier_score": 0.018934,
+      "ece": 0.010216,
+      "patient_count": 448
+    },
+    "Age < 50 (Younger Adults)": {
+      "total_samples": 1100,
+      "positive_cases": 32,
+      "negative_cases": 1068,
+      "accuracy": 0.6473,
+      "sensitivity": 0.7812,
+      "specificity": 0.6433,
+      "precision": 0.0616,
+      "f1_score": 0.1142,
+      "auroc": 0.8084,
+      "auprc": 0.1338,
+      "brier_score": 0.026627,
+      "ece": 0.00398,
+      "patient_count": 449
+    },
+    "Age >= 75 (Elderly)": {
+      "total_samples": 1427,
+      "positive_cases": 33,
+      "negative_cases": 1394,
+      "accuracy": 0.6321,
+      "sensitivity": 0.7273,
+      "specificity": 0.6298,
+      "precision": 0.0444,
+      "f1_score": 0.0838,
+      "auroc": 0.7596,
+      "auprc": 0.1202,
+      "brier_score": 0.021728,
+      "ece": 0.002241,
+      "patient_count": 541
+    }
+  },
+  "sex_subgroups": {
+    "Female": {
+      "total_samples": 2310,
+      "positive_cases": 47,
+      "negative_cases": 2263,
+      "accuracy": 0.6307,
+      "sensitivity": 0.766,
+      "specificity": 0.6279,
+      "precision": 0.041,
+      "f1_score": 0.0778,
+      "auroc": 0.7802,
+      "auprc": 0.0878,
+      "brier_score": 0.019219,
+      "ece": 0.003218,
+      "patient_count": 894
+    },
+    "Male": {
+      "total_samples": 2825,
+      "positive_cases": 73,
+      "negative_cases": 2752,
+      "accuracy": 0.6276,
+      "sensitivity": 0.7945,
+      "specificity": 0.6232,
+      "precision": 0.053,
+      "f1_score": 0.0993,
+      "auroc": 0.7986,
+      "auprc": 0.1676,
+      "brier_score": 0.023611,
+      "ece": 0.005209,
+      "patient_count": 1121
+    }
+  },
+  "icu_unit_subgroups": {
+    "Hospital B / Unit Unrecorded": {
+      "total_samples": 2454,
+      "positive_cases": 80,
+      "negative_cases": 2374,
+      "accuracy": 0.6296,
+      "sensitivity": 0.7875,
+      "specificity": 0.6243,
+      "precision": 0.066,
+      "f1_score": 0.1217,
+      "auroc": 0.7935,
+      "auprc": 0.1881,
+      "brier_score": 0.02968,
+      "ece": 0.008996,
+      "patient_count": 967
+    },
+    "Medical ICU (MICU)": {
+      "total_samples": 1336,
+      "positive_cases": 27,
+      "negative_cases": 1309,
+      "accuracy": 0.6946,
+      "sensitivity": 0.7037,
+      "specificity": 0.6944,
+      "precision": 0.0453,
+      "f1_score": 0.0852,
+      "auroc": 0.7996,
+      "auprc": 0.0952,
+      "brier_score": 0.018967,
+      "ece": 0.002684,
+      "patient_count": 513
+    },
+    "Surgical ICU (SICU)": {
+      "total_samples": 1345,
+      "positive_cases": 13,
+      "negative_cases": 1332,
+      "accuracy": 0.5628,
+      "sensitivity": 0.9231,
+      "specificity": 0.5593,
+      "precision": 0.02,
+      "f1_score": 0.0392,
+      "auroc": 0.8331,
+      "auprc": 0.0572,
+      "brier_score": 0.009607,
+      "ece": 0.01503,
+      "patient_count": 535
+    }
+  }
+}
