@@ -1,0 +1,70 @@
+================================================================================
+PHASE O: PROBABILITY CALIBRATION & RISK-SCORE VALIDATION
+================================================================================
+12h Checkpoint SHA-256: ed9033b143ccd04ba62930436c98a03ea423ad207075f45e89291530a450d999
+6h  Checkpoint SHA-256: 23e65bcb28d58f264fcf4b51ae091432e2089b151164c0f9f2fae79e0ba5db5e
+
+[STEP 1] Loading Dataset & Patient-Level Splitting...
+  - Total Patients:      14,057
+  - Train Patients:      9,839
+  - Validation Patients: 2,109
+  - Held-Out Test PIDs:  2,109 (STRICTLY ISOLATED & UNTOUCHED)
+  - Patient Split Overlap: ZERO (Confirmed)
+
+[STEP 2] Extracting Validation Windows ONLY...
+  - 12-Hour Validation Windows: 5,135 (Pos: 120, Neg: 5,015)
+  - 6-Hour Validation Windows:  11,102 (Pos: 133, Neg: 10,969)
+
+[STEP 3] Running Inference on Validation Windows...
+  - 12h Validation Inferences Complete: N = 5,135
+  - 6h Validation Inferences Complete:  N = 11,102
+
+[STEP 4] Evaluating Calibration Methods on Validation Data...
+
+--- 12-HOUR VALIDATION CALIBRATION COMPARISON ---
+  [Uncalibrated Model] Brier Score: 0.122433 | ECE: 0.311818 | MCE: 0.372954 | Mean Prob: 0.3352 (Prev: 0.0234)
+  [Platt Scaling (Sigmoid)] Brier Score: 0.021635 | ECE: 0.004313 | MCE: 0.073613 | Mean Prob: 0.0233 (Prev: 0.0234)
+  [Isotonic Regression] Brier Score: 0.021099 | ECE: 0.000000 | MCE: 0.000000 | Mean Prob: 0.0234 (Prev: 0.0234)
+
+--- 6-HOUR VALIDATION CALIBRATION COMPARISON ---
+  [Uncalibrated Model] Brier Score: 0.089031 | ECE: 0.275529 | MCE: 0.313206 | Mean Prob: 0.2875 (Prev: 0.0120)
+  [Platt Scaling (Sigmoid)] Brier Score: 0.011489 | ECE: 0.000273 | MCE: 0.064883 | Mean Prob: 0.0119 (Prev: 0.0120)
+  [Isotonic Regression] Brier Score: 0.011279 | ECE: 0.000000 | MCE: 0.000000 | Mean Prob: 0.0120 (Prev: 0.0120)
+
+Selected 12h Calibration Method: Platt Scaling (Sigmoid)
+Selected 6h  Calibration Method: Platt Scaling (Sigmoid)
+
+[STEP 5] Selecting Calibrated Operating Decision Thresholds on Validation Set...
+
+12-Hour Calibrated Threshold: 0.0200
+  - Validation Sensitivity: 78.33% (94/120)
+  - Validation Specificity: 62.53% (3136/5015)
+  - Validation Precision:   4.76%
+  - Validation F1-Score:    0.0898
+  - Validation Accuracy:    62.90%
+
+6-Hour Calibrated Threshold:  0.0100
+  - Validation Sensitivity: 82.71% (110/133)
+  - Validation Specificity: 64.71% (7098/10969)
+  - Validation Precision:   2.76%
+  - Validation F1-Score:    0.0535
+  - Validation Accuracy:    64.93%
+
+[STEP 6] Plotting Reliability Diagrams...
+  - Saved 12h Calibration Curve: c:\Users\srikr\OneDrive\Desktop\project\results\12h_calibration_curve.png
+  - Saved 6h Calibration Curve:  c:\Users\srikr\OneDrive\Desktop\project\results\6h_calibration_curve.png
+
+[STEP 7] Exporting Reusable Production Calibration Artifacts (.pkl)...
+  - Saved 12h Calibration Artifact: c:\Users\srikr\OneDrive\Desktop\project\models\xvitalgnn_12h_calibrator.pkl
+  - Saved 6h  Calibration Artifact: c:\Users\srikr\OneDrive\Desktop\project\models\xvitalgnn_6h_calibrator.pkl
+
+[STEP 8] Exporting JSON Calibration Metrics...
+  - Saved calibration_comparison.json
+
+[VERIFICATION] Checkpoints Verified Intact & Unmodified:
+  - 12h Hash: ed9033b143ccd04ba62930436c98a03ea423ad207075f45e89291530a450d999
+  - 6h Hash:  23e65bcb28d58f264fcf4b51ae091432e2089b151164c0f9f2fae79e0ba5db5e
+
+================================================================================
+PHASE O CALIBRATION STUDY COMPLETE (VALIDATION-ONLY)
+================================================================================

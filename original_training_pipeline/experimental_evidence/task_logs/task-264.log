@@ -1,0 +1,51 @@
+Device: cpu
+Loading c:\Users\srikr\OneDrive\Desktop\project\Dataset.csv...
+Building 11-feature spatio-temporal graphs...
+Train: 52,279 (Pos: 596, Neg: 51683) | Pos Weight: 86.72
+Node feature shape: torch.Size([42, 11]) (dim = 11)
+
+--- TRAINING TEMPORAL DYNAMICS X-VITALGNN ---
+Epoch 01 | Val AUROC: 0.6337, Sens: 0.6693, Spec: 0.5433, F1: 0.0326
+Epoch 02 | Val AUROC: 0.6669, Sens: 0.5748, Spec: 0.6758, F1: 0.0389
+Epoch 03 | Val AUROC: 0.6885, Sens: 0.6693, Spec: 0.6199, F1: 0.0388
+Epoch 04 | Val AUROC: 0.7141, Sens: 0.3228, Spec: 0.8639, F1: 0.0494
+Epoch 05 | Val AUROC: 0.7090, Sens: 0.3150, Spec: 0.8685, F1: 0.0498
+Epoch 06 | Val AUROC: 0.7173, Sens: 0.7087, Spec: 0.6438, F1: 0.0437
+Epoch 07 | Val AUROC: 0.7212, Sens: 0.5906, Spec: 0.7476, F1: 0.0505
+Epoch 08 | Val AUROC: 0.7210, Sens: 0.6457, Spec: 0.6917, F1: 0.0457
+Epoch 09 | Val AUROC: 0.7222, Sens: 0.7087, Spec: 0.6417, F1: 0.0434
+Epoch 10 | Val AUROC: 0.7290, Sens: 0.6929, Spec: 0.6710, F1: 0.0461
+Epoch 11 | Val AUROC: 0.7305, Sens: 0.7480, Spec: 0.6069, F1: 0.0419
+Epoch 12 | Val AUROC: 0.7324, Sens: 0.6142, Spec: 0.7496, F1: 0.0529
+Epoch 13 | Val AUROC: 0.7290, Sens: 0.6220, Spec: 0.7063, F1: 0.0461
+Epoch 14 | Val AUROC: 0.7348, Sens: 0.4803, Spec: 0.8096, F1: 0.0536
+Epoch 15 | Val AUROC: 0.7306, Sens: 0.6142, Spec: 0.7347, F1: 0.0501
+Epoch 16 | Val AUROC: 0.7401, Sens: 0.6772, Spec: 0.6735, F1: 0.0454
+Epoch 17 | Val AUROC: 0.7305, Sens: 0.5039, Spec: 0.8001, F1: 0.0537
+Epoch 18 | Val AUROC: 0.7387, Sens: 0.7953, Spec: 0.5583, F1: 0.0399
+Epoch 19 | Val AUROC: 0.7413, Sens: 0.6614, Spec: 0.7013, F1: 0.0482
+Epoch 20 | Val AUROC: 0.7316, Sens: 0.6850, Spec: 0.6585, F1: 0.0440
+Epoch 21 | Val AUROC: 0.7317, Sens: 0.6693, Spec: 0.6849, F1: 0.0464
+Epoch 22 | Val AUROC: 0.7312, Sens: 0.5591, Spec: 0.7737, F1: 0.0530
+Epoch 23 | Val AUROC: 0.7350, Sens: 0.7244, Spec: 0.6157, F1: 0.0415
+Epoch 24 | Val AUROC: 0.7480, Sens: 0.7323, Spec: 0.6376, F1: 0.0444
+
+=================================================================
+TEMPORAL DYNAMICS X-VITALGNN TEST RESULTS
+=================================================================
+Training Time:             424.8s
+Best Validation Epoch:     24 (Val AUROC = 0.7480)
+Test Accuracy:             62.11%
+Test Precision:            0.0220
+Test Sensitivity / Recall: 0.7344 (73.44%)
+Test Specificity:          0.6198 (61.98%)
+Test F1-Score:             0.0427
+Test AUROC:                0.7170
+Test AUPRC:                0.0365
+=================================================================
+Confusion Matrix (N = 11,112 test patients):
+  True Negatives (TN):  6,808 / 10,984 (61.98%)
+  False Positives (FP): 4,176 / 10,984 (38.02%)
+  False Negatives (FN): 34 / 128 (26.56%)
+  True Positives (TP):  94 / 128 (73.44%)
+=================================================================

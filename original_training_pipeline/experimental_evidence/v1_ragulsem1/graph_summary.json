@@ -1,0 +1,13 @@
+{
+    "total_graphs_generated": 791827,
+    "total_patients_processed": 40336,
+    "nodes_per_graph": 40,
+    "edges_per_graph": 120,
+    "node_feature_dimension": 11,
+    "feature_matrix_shape": [
+        40,
+        11
+    ],
+    "sliding_window_hours": 6,
+    "window_stride_hours": 1
+}

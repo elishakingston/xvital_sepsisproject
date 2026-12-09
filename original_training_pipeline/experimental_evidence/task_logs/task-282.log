@@ -1,0 +1,50 @@
+Device: cpu
+Loading c:\Users\srikr\OneDrive\Desktop\project\Dataset.csv...
+Building attention graph datasets...
+Train: 52,279 | Pos Weight: 86.72
+
+--- TRAINING ATTENTION-ENHANCED X-VITALGNN ---
+Epoch 01 | Val AUROC: 0.6265, Sens: 0.2047, Spec: 0.8816, F1: 0.0358
+Epoch 02 | Val AUROC: 0.6432, Sens: 0.5748, Spec: 0.6675, F1: 0.0380
+Epoch 03 | Val AUROC: 0.6603, Sens: 0.3307, Spec: 0.8369, F1: 0.0429
+Epoch 04 | Val AUROC: 0.6616, Sens: 0.6850, Spec: 0.5892, F1: 0.0369
+Epoch 05 | Val AUROC: 0.6724, Sens: 0.4173, Spec: 0.7985, F1: 0.0444
+Epoch 06 | Val AUROC: 0.6762, Sens: 0.5276, Spec: 0.7254, F1: 0.0418
+Epoch 07 | Val AUROC: 0.6793, Sens: 0.6614, Spec: 0.6519, F1: 0.0417
+Epoch 08 | Val AUROC: 0.6857, Sens: 0.6378, Spec: 0.6464, F1: 0.0397
+Epoch 09 | Val AUROC: 0.6903, Sens: 0.4094, Spec: 0.8241, F1: 0.0494
+Epoch 10 | Val AUROC: 0.6911, Sens: 0.4882, Spec: 0.7873, F1: 0.0492
+Epoch 11 | Val AUROC: 0.6945, Sens: 0.5669, Spec: 0.7233, F1: 0.0446
+Epoch 12 | Val AUROC: 0.7012, Sens: 0.4961, Spec: 0.8023, F1: 0.0535
+Epoch 13 | Val AUROC: 0.6927, Sens: 0.6929, Spec: 0.5802, F1: 0.0365
+Epoch 14 | Val AUROC: 0.7056, Sens: 0.5748, Spec: 0.7378, F1: 0.0475
+Epoch 15 | Val AUROC: 0.7104, Sens: 0.6142, Spec: 0.7023, F1: 0.0450
+Epoch 16 | Val AUROC: 0.7148, Sens: 0.6063, Spec: 0.7273, F1: 0.0482
+Epoch 17 | Val AUROC: 0.7143, Sens: 0.7717, Spec: 0.5093, F1: 0.0350
+Epoch 18 | Val AUROC: 0.7212, Sens: 0.5669, Spec: 0.7471, F1: 0.0485
+Epoch 19 | Val AUROC: 0.7179, Sens: 0.6457, Spec: 0.6710, F1: 0.0430
+Epoch 20 | Val AUROC: 0.7211, Sens: 0.6299, Spec: 0.6688, F1: 0.0417
+Epoch 21 | Val AUROC: 0.7184, Sens: 0.7244, Spec: 0.5655, F1: 0.0369
+Epoch 22 | Val AUROC: 0.7207, Sens: 0.5276, Spec: 0.7824, F1: 0.0520
+Epoch 23 | Val AUROC: 0.7150, Sens: 0.6378, Spec: 0.6870, F1: 0.0445
+Epoch 24 | Val AUROC: 0.7180, Sens: 0.5276, Spec: 0.7852, F1: 0.0526
+
+=================================================================
+ATTENTION-ENHANCED X-VITALGNN TEST RESULTS
+=================================================================
+Training Time:             1586.3s
+Best Validation Epoch:     18 (Val AUROC = 0.7212)
+Test Accuracy:             73.57%
+Test Precision:            0.0241
+Test Sensitivity / Recall: 0.5547 (55.47%)
+Test Specificity:          0.7378 (73.78%)
+Test F1-Score:             0.0461
+Test AUROC:                0.7050
+Test AUPRC:                0.0296
+=================================================================
+Confusion Matrix (N = 11,112 test patients):
+  True Negatives (TN):  8,104 / 10,984 (73.78%)
+  False Positives (FP): 2,880 / 10,984 (26.22%)
+  False Negatives (FN): 57 / 128 (44.53%)
+  True Positives (TP):  71 / 128 (55.47%)
+=================================================================

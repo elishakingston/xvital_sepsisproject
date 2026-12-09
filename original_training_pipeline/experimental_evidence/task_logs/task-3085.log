@@ -1,0 +1,80 @@
+================================================================================
+HYBRID X-VITALGNN + GRADIENT BOOSTING ENSEMBLE TRAINING & BENCHMARKING
+Device: cpu | Random Seed: 42
+================================================================================
+
+[12-HOUR MODEL] Loading Checkpoint: xvitalgnn_final.pt
+[12-HOUR MODEL] Extracting Patient Observation Windows...
+[12-HOUR MODEL] Cohorts -> Train: 24153, Val: 5135, Test: 5107
+[12-HOUR MODEL] Building Graph Data Objects...
+[12-HOUR MODEL] Extracting 128-d GNN Graph Embeddings...
+[12-HOUR MODEL] Extracting Demographic & Vital Summary Features...
+[12-HOUR MODEL] Hybrid Matrix Shape: (24153, 138) (128-d GNN + 10-d Demographics)
+[12-HOUR MODEL] Training Hybrid XGBoost Classifier...
+  -> Saved XGBoost Model: C:\Users\srikr\OneDrive\Desktop\project\models\hybrid_xgboost_12h.pkl
+[12-HOUR MODEL] Training Hybrid LightGBM Classifier...
+C:\Users\srikr\AppData\Local\Programs\Python\Python314\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+  -> Saved LightGBM Model: C:\Users\srikr\OneDrive\Desktop\project\models\hybrid_lightgbm_12h.pkl
+
+--- HELD-OUT TEST EVALUATION (12-HOUR HYBRID ENSEMBLE) ---
+
+Operational Mode: [HIGH_ACCURACY] (Threshold: XGB=0.798, LGB=0.823)
+  XGBoost  -> Accuracy: 98.55% | Sensitivity: 58.88% | Specificity: 99.40% | AUROC: 0.9705 | AUPRC: 0.6293 (30.03x Lift)
+  LightGBM -> Accuracy: 98.49% | Sensitivity: 60.75% | Specificity: 99.30% | AUROC: 0.9597 | AUPRC: 0.5960 (28.45x Lift)
+
+Operational Mode: [BALANCED] (Threshold: XGB=0.547, LGB=0.823)
+  XGBoost  -> Accuracy: 98.18% | Sensitivity: 73.83% | Specificity: 98.70% | AUROC: 0.9705 | AUPRC: 0.6293 (30.03x Lift)
+  LightGBM -> Accuracy: 98.49% | Sensitivity: 60.75% | Specificity: 99.30% | AUROC: 0.9597 | AUPRC: 0.5960 (28.45x Lift)
+
+Operational Mode: [HIGH_SENSITIVITY] (Threshold: XGB=0.384, LGB=0.374)
+  XGBoost  -> Accuracy: 97.34% | Sensitivity: 80.37% | Specificity: 97.70% | AUROC: 0.9705 | AUPRC: 0.6293 (30.03x Lift)
+  LightGBM -> Accuracy: 96.95% | Sensitivity: 80.37% | Specificity: 97.30% | AUROC: 0.9597 | AUPRC: 0.5960 (28.45x Lift)
+
+[6-HOUR MODEL] Loading Checkpoint: xvitalgnn_6h_final.pt
+[6-HOUR MODEL] Extracting Patient Observation Windows...
+[6-HOUR MODEL] Cohorts -> Train: 52280, Val: 11102, Test: 11095
+[6-HOUR MODEL] Building Graph Data Objects...
+[6-HOUR MODEL] Extracting 128-d GNN Graph Embeddings...
+[6-HOUR MODEL] Extracting Demographic & Vital Summary Features...
+[6-HOUR MODEL] Hybrid Matrix Shape: (52280, 138) (128-d GNN + 10-d Demographics)
+[6-HOUR MODEL] Training Hybrid XGBoost Classifier...
+  -> Saved XGBoost Model: C:\Users\srikr\OneDrive\Desktop\project\models\hybrid_xgboost_6h.pkl
+[6-HOUR MODEL] Training Hybrid LightGBM Classifier...
+C:\Users\srikr\AppData\Local\Programs\Python\Python314\Lib\site-packages\lightgbm\sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+  -> Saved LightGBM Model: C:\Users\srikr\OneDrive\Desktop\project\models\hybrid_lightgbm_6h.pkl
+
+--- HELD-OUT TEST EVALUATION (6-HOUR HYBRID ENSEMBLE) ---
+
+Operational Mode: [HIGH_ACCURACY] (Threshold: XGB=0.862, LGB=0.832)
+  XGBoost  -> Accuracy: 98.87% | Sensitivity: 42.15% | Specificity: 99.50% | AUROC: 0.8935 | AUPRC: 0.3158 (28.95x Lift)
+  LightGBM -> Accuracy: 98.91% | Sensitivity: 48.76% | Specificity: 99.46% | AUROC: 0.8867 | AUPRC: 0.3416 (31.32x Lift)
+
+Operational Mode: [BALANCED] (Threshold: XGB=0.862, LGB=0.832)
+  XGBoost  -> Accuracy: 98.87% | Sensitivity: 42.15% | Specificity: 99.50% | AUROC: 0.8935 | AUPRC: 0.3158 (28.95x Lift)
+  LightGBM -> Accuracy: 98.91% | Sensitivity: 48.76% | Specificity: 99.46% | AUROC: 0.8867 | AUPRC: 0.3416 (31.32x Lift)
+
+Operational Mode: [HIGH_SENSITIVITY] (Threshold: XGB=0.276, LGB=0.202)
+  XGBoost  -> Accuracy: 88.54% | Sensitivity: 73.55% | Specificity: 88.70% | AUROC: 0.8935 | AUPRC: 0.3158 (28.95x Lift)
+  LightGBM -> Accuracy: 82.59% | Sensitivity: 76.86% | Specificity: 82.65% | AUROC: 0.8867 | AUPRC: 0.3416 (31.32x Lift)
+
+================================================================================
+HYBRID ENSEMBLE BENCHMARK SUMMARY TABLE (HELD-OUT TEST COHORT):
+================================================================================
+Model Configuration            | Mode               | Accuracy   | Sensitivity  | Specificity  | AUROC    | AUPRC   
+--------------------------------------------------------------------------------------------------------------
+Hybrid XGBOOST (12h)           | high_accuracy      | 98.55%     | 58.88%       | 99.40%       | 0.9705   | 0.6293  
+Hybrid XGBOOST (12h)           | balanced           | 98.18%     | 73.83%       | 98.70%       | 0.9705   | 0.6293  
+Hybrid XGBOOST (12h)           | high_sensitivity   | 97.34%     | 80.37%       | 97.70%       | 0.9705   | 0.6293  
+Hybrid LIGHTGBM (12h)          | high_accuracy      | 98.49%     | 60.75%       | 99.30%       | 0.9597   | 0.5960  
+Hybrid LIGHTGBM (12h)          | balanced           | 98.49%     | 60.75%       | 99.30%       | 0.9597   | 0.5960  
+Hybrid LIGHTGBM (12h)          | high_sensitivity   | 96.95%     | 80.37%       | 97.30%       | 0.9597   | 0.5960  
+Hybrid XGBOOST (6h)            | high_accuracy      | 98.87%     | 42.15%       | 99.50%       | 0.8935   | 0.3158  
+Hybrid XGBOOST (6h)            | balanced           | 98.87%     | 42.15%       | 99.50%       | 0.8935   | 0.3158  
+Hybrid XGBOOST (6h)            | high_sensitivity   | 88.54%     | 73.55%       | 88.70%       | 0.8935   | 0.3158  
+Hybrid LIGHTGBM (6h)           | high_accuracy      | 98.91%     | 48.76%       | 99.46%       | 0.8867   | 0.3416  
+Hybrid LIGHTGBM (6h)           | balanced           | 98.91%     | 48.76%       | 99.46%       | 0.8867   | 0.3416  
+Hybrid LIGHTGBM (6h)           | high_sensitivity   | 82.59%     | 76.86%       | 82.65%       | 0.8867   | 0.3416  
+================================================================================
+Results successfully saved to: C:\Users\srikr\OneDrive\Desktop\project\results\hybrid_ensemble_results.json

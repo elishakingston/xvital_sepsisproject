@@ -1,0 +1,60 @@
+Device: cpu
+Loading c:\Users\srikr\OneDrive\Desktop\project\Dataset.csv...
+Building graph datasets...
+Train: 596 Pos, 51683 Neg | Val: 11086 | Test: 11112
+
+--- RUNNING CONTROLLED EXPERIMENTS ---
+[Subsample 1:5 (w=1.0)] Val AUROC: 0.7032 | Test AUROC: 0.7012, Test Sens: 0.0000, Test Spec: 1.0000, Test Acc: 98.85%, Test Prec: 0.0000 (45.8s)
+[Subsample 1:3 (w=1.0)] Val AUROC: 0.6953 | Test AUROC: 0.6969, Test Sens: 0.1484, Test Spec: 0.9511, Test Acc: 94.19%, Test Prec: 0.0342 (39.4s)
+[Subsample 1:1 (w=1.0)] Val AUROC: 0.6554 | Test AUROC: 0.6733, Test Sens: 0.6016, Test Spec: 0.6415, Test Acc: 64.10%, Test Prec: 0.0192 (33.5s)
+[Subsample 1:5 (w=3.0)] Val AUROC: 0.7087 | Test AUROC: 0.6982, Test Sens: 0.3281, Test Spec: 0.9044, Test Acc: 89.78%, Test Prec: 0.0385 (45.9s)
+[Subsample 1:3 (w=2.0)] Val AUROC: 0.6943 | Test AUROC: 0.6918, Test Sens: 0.3594, Test Spec: 0.8836, Test Acc: 87.75%, Test Prec: 0.0347 (39.7s)
+
+Best Candidate Model: Subsample 1:5 (w=3.0) (Val AUROC: 0.7087)
+
+--- VALIDATION THRESHOLD CALIBRATION ---
+ Threshold Accuracy Precision Sensitivity (Recall)      Specificity F1-Score
+       0.1    1.15%    0.0115     1.0000 (100.00%)   0.0000 (0.00%)   0.0227
+       0.2    2.25%    0.0116     1.0000 (100.00%)   0.0111 (1.11%)   0.0229
+       0.3   31.97%    0.0152      0.9134 (91.34%)  0.3128 (31.28%)   0.0298
+       0.4   72.08%    0.0247      0.6063 (60.63%)  0.7221 (72.21%)   0.0474
+       0.5   89.77%    0.0254      0.2126 (21.26%)  0.9056 (90.56%)   0.0455
+       0.6   97.79%    0.0317       0.0315 (3.15%)  0.9889 (98.89%)   0.0316
+       0.7   98.85%    0.0000       0.0000 (0.00%) 1.0000 (100.00%)   0.0000
+       0.8   98.85%    0.0000       0.0000 (0.00%) 1.0000 (100.00%)   0.0000
+       0.9   98.85%    0.0000       0.0000 (0.00%) 1.0000 (100.00%)   0.0000
+
+Selected Validation Threshold: 0.3 (Maximized Validation F1 subject to Validation Sensitivity >= 70%)
+
+--- FINAL TEST EVALUATION ---
+
+==========================================================================================
+FINAL COMPARISON TABLE ACROSS ALL EXPERIMENTAL CONFIGURATIONS
+==========================================================================================
+           Experiment Training Sampling  Loss Weight  Val AUROC  Selected Threshold  Test AUROC  Test AUPRC  Test Acc  Test F1  Test Sens  Test Spec  Test Prec
+Baseline (Full Train)       Full (1:87)        86.72   0.754900                 0.5    0.720900    0.034200  0.522900 0.037400   0.804700   0.519600   0.019100
+Subsample 1:5 (w=1.0)   1:5 Subsampling         1.00   0.703243                 0.5    0.701237    0.030425  0.988481 0.000000   0.000000   1.000000   0.000000
+Subsample 1:3 (w=1.0)   1:3 Subsampling         1.00   0.695335                 0.5    0.696897    0.026849  0.941865 0.055556   0.148438   0.951111   0.034173
+Subsample 1:1 (w=1.0)      1:1 Balanced         1.00   0.655371                 0.5    0.673298    0.024567  0.641019 0.037171   0.601562   0.641479   0.019178
+Subsample 1:5 (w=3.0)   1:5 Subsampling         3.00   0.708749                 0.3    0.698218    0.029993  0.307775 0.028052   0.867188   0.301256   0.014256
+Subsample 1:3 (w=2.0)   1:3 Subsampling         2.00   0.694287                 0.5    0.691811    0.027256  0.877520 0.063317   0.359375   0.883558   0.034717
+
+============================================================
+FINAL TEST EVALUATION REPORT (BEST CALIBRATED MODEL)
+============================================================
+Model:                       Subsample 1:5 (w=3.0)
+Selected Threshold:          0.3
+Test Accuracy:               30.78%
+Test Precision:              0.0143
+Test Sensitivity / Recall:   0.8672 (86.72%)
+Test Specificity:            0.3013 (30.13%)
+Test F1-Score:               0.0281
+Test AUROC:                  0.6982
+Test AUPRC:                  0.0300
+============================================================
+Confusion Matrix (N = 11,112 test patients):
+  True Negatives (TN):  3,309 / 10,984 (30.13%)
+  False Positives (FP): 7,675 / 10,984 (69.87%)
+  False Negatives (FN): 17 / 128 (13.28%)
+  True Positives (TP):  111 / 128 (86.72%)
+============================================================

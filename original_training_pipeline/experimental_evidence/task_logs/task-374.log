@@ -1,0 +1,61 @@
+Device: cpu
+Loading c:\Users\srikr\OneDrive\Desktop\project\Dataset.csv...
+Preprocessing 6h standard graphs...
+Data ready. Train: 52,279, Val: 11,086, Test: 11,112
+
+--- EXPERIMENT 1: LOSS FUNCTIONS ---
+Testing Weighted BCE...
+BCE: Val AUROC: 0.7480, Val AUPRC: 0.0314, Sens: 73.23%, Spec: 63.76%, F1: 0.0444
+Testing Focal Loss gamma=1...
+Focal gamma=1: Val AUROC: 0.7512, Val AUPRC: 0.0377, Sens: 0.00%, Spec: 100.00%, F1: 0.0000
+Testing Focal Loss gamma=2...
+Focal gamma=2: Val AUROC: 0.7463, Val AUPRC: 0.0355, Sens: 0.00%, Spec: 100.00%, F1: 0.0000
+Testing Class-balanced Focal Loss (alpha=0.9886, gamma=1.5)...
+CB-Focal: Val AUROC: 0.7640, Val AUPRC: 0.0358, Sens: 85.04%, Spec: 51.32%, F1: 0.0388
+Best Loss: Focal (gamma=1) (Val AUPRC: 0.0377, Val AUROC: 0.7512)
+
+--- EXPERIMENT 2: THRESHOLD OPTIMIZATION ---
+Optimal Validation Threshold: 0.30 -> Sens: 73.23%, Spec: 65.90%, F1: 0.0470, Acc: 65.98%
+
+--- EXPERIMENT 3: HIDDEN DIMENSION ---
+Hidden 64:  Val AUPRC: 0.0377, Val AUROC: 0.7512
+Hidden 128: Val AUPRC: 0.0356, Val AUROC: 0.7541
+Selected Hidden Dim: 64
+
+--- EXPERIMENT 4: RGCN DEPTH ---
+Layers 2: Val AUPRC: 0.0377
+Layers 3: Val AUPRC: 0.0349, Val AUROC: 0.7574
+Selected RGCN Layers: 2
+
+--- EXPERIMENT 5: DROPOUT ---
+Dropout 0.10: Val AUPRC: 0.0336, Val AUROC: 0.7490
+Dropout 0.30: Val AUPRC: 0.0379, Val AUROC: 0.7630
+Dropout 0.50: Val AUPRC: 0.0347, Val AUROC: 0.7522
+Selected Dropout: 0.3
+
+--- EXPERIMENT 6: LEARNING RATE ---
+LR 0.0003: Val AUPRC: 0.0328, Val AUROC: 0.7454
+LR 0.0005: Val AUPRC: 0.0351, Val AUROC: 0.7448
+LR 0.001: Val AUPRC: 0.0383, Val AUROC: 0.7500
+Selected Learning Rate: 0.001
+
+--- EXPERIMENT 7: TEMPORAL FEATURES (11 vs 16 Features) ---
+Model A (11 Features): Val AUPRC: 0.0383, Val AUROC: 0.7500
+Model B (16 Features): Val AUPRC: 0.0309, Val AUROC: 0.7393
+Selected Feature Set: 11 Features (Locked Standard)
+
+--- EXPERIMENT 8: LOOKBACK HORIZON (6h vs 12h) ---
+6-Hour Lookback:  Val AUPRC: 0.0383, Val AUROC: 0.7500
+12-Hour Lookback: Val AUPRC: 0.0666, Val AUROC: 0.8153
+
+Final Selected Lookback: 12h | Final Validation Threshold: 0.40
+
+--- FINAL TEST EVALUATION ---
+Test Accuracy:    65.34%
+Test Sensitivity: 69.49%
+Test Specificity: 65.25%
+Test Precision:   4.51%
+Test F1:          0.0847
+Test AUROC:       0.7454
+Test AUPRC:       0.0768
+Confusion Matrix: TP=82, TN=3261, FP=1737, FN=36

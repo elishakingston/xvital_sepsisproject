@@ -1,0 +1,33 @@
+================================================================================
+PHASE S: ROBUSTNESS & SUBGROUP VALIDATION ENGINE
+================================================================================
+[INTEGRITY] Production checkpoints SHA256 hashes verified unmodified.
+
+[STEP 1] Auditing Dataset.csv Subgroup Variables...
+  -> Saved results/available_subgroup_variables.json.
+
+[STEP 2] Loading Validation Cohort & Patient Metadata...
+  - Validation 12h Samples: 5,135
+  - Validation 6h Samples:  11,102
+
+[STEP 3] Initializing Production Engines & Calibrators...
+
+[STEP 4] Evaluating Controlled Missingness (0%, 10%, 20%, 30%, 40%)...
+  -> Saved missingness robustness JSONs and PNG charts.
+
+[STEP 5] Evaluating Structured Clinical Missingness Scenarios...
+
+[STEP 6] Evaluating Demographic & Subgroup Stratifications (Age, Sex, ICU Unit)...
+  -> Saved subgroup robustness JSON and PNG charts.
+
+[STEP 7] Performing Input Perturbation Analysis...
+  -> Saved input perturbation JSON and PNG chart.
+
+[STEP 8] Compiling Master Robustness Summary Report...
+  -> Saved results/robustness_summary.json.
+
+[FINAL INTEGRITY] Production checkpoints verified 100% untouched.
+
+================================================================================
+PHASE S ROBUSTNESS VALIDATION COMPLETE
+================================================================================

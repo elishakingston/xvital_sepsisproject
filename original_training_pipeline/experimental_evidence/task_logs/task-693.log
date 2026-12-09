@@ -1,0 +1,85 @@
+Executing 6-Hour X-VitalGNN Final Pipeline on Device: cpu
+6-Hour Graphs Built: Train=52,279, Val=11,086, Test=11,112
+
+================================================================================
+RUNNING 6-HOUR CONTROLLED OPTIMIZATION EXPERIMENTS (TRAIN + VAL ONLY)
+================================================================================
+  - Weighted BCE Loss               : Val AUPRC = 0.0339, Val AUROC = 0.7421 (Best Epoch 22)
+  - Focal Loss (gamma=1.0, alpha=0.90): Val AUPRC = 0.0414, Val AUROC = 0.7406 (Best Epoch 18)
+  - Focal Loss (gamma=2.0, alpha=0.90): Val AUPRC = 0.0379, Val AUROC = 0.7460 (Best Epoch 19)
+  - Hidden Dim = 128                : Val AUPRC = 0.0416, Val AUROC = 0.7445 (Best Epoch 18)
+  - RGCN Depth = 3 Layers           : Val AUPRC = 0.0384, Val AUROC = 0.7216 (Best Epoch 10)
+  - Dropout = 0.10                  : Val AUPRC = 0.0374, Val AUROC = 0.7343 (Best Epoch 16)
+  - Dropout = 0.50                  : Val AUPRC = 0.0366, Val AUROC = 0.7288 (Best Epoch 11)
+  - Learning Rate = 0.0003          : Val AUPRC = 0.0312, Val AUROC = 0.7374 (Best Epoch 23)
+  - Learning Rate = 0.0005          : Val AUPRC = 0.0322, Val AUROC = 0.7444 (Best Epoch 24)
+
+================================================================================
+TRAINING FINAL LOCKED 6-HOUR PRODUCTION MODEL
+================================================================================
+Model Initialized: 22,849 trainable parameters.
+Epoch 01/30 | Train Loss: 0.0185, AUROC: 0.5406, AUPRC: 0.0128 | Val Loss: 0.0182, Val AUROC: 0.6135, Val AUPRC: 0.0279
+Epoch 02/30 | Train Loss: 0.0177, AUROC: 0.5826, AUPRC: 0.0153 | Val Loss: 0.0178, Val AUROC: 0.6868, Val AUPRC: 0.0239
+Epoch 03/30 | Train Loss: 0.0173, AUROC: 0.6072, AUPRC: 0.0189 | Val Loss: 0.0170, Val AUROC: 0.6945, Val AUPRC: 0.0232
+Epoch 04/30 | Train Loss: 0.0172, AUROC: 0.6183, AUPRC: 0.0208 | Val Loss: 0.0174, Val AUROC: 0.7056, Val AUPRC: 0.0240
+Epoch 05/30 | Train Loss: 0.0170, AUROC: 0.6399, AUPRC: 0.0230 | Val Loss: 0.0174, Val AUROC: 0.7097, Val AUPRC: 0.0269
+Epoch 06/30 | Train Loss: 0.0169, AUROC: 0.6523, AUPRC: 0.0247 | Val Loss: 0.0194, Val AUROC: 0.7186, Val AUPRC: 0.0284
+Epoch 07/30 | Train Loss: 0.0167, AUROC: 0.6672, AUPRC: 0.0269 | Val Loss: 0.0170, Val AUROC: 0.7262, Val AUPRC: 0.0321
+Epoch 08/30 | Train Loss: 0.0165, AUROC: 0.6797, AUPRC: 0.0255 | Val Loss: 0.0179, Val AUROC: 0.7311, Val AUPRC: 0.0304
+Epoch 09/30 | Train Loss: 0.0166, AUROC: 0.6755, AUPRC: 0.0270 | Val Loss: 0.0178, Val AUROC: 0.7400, Val AUPRC: 0.0342
+Epoch 10/30 | Train Loss: 0.0164, AUROC: 0.6889, AUPRC: 0.0270 | Val Loss: 0.0174, Val AUROC: 0.7311, Val AUPRC: 0.0307
+Epoch 11/30 | Train Loss: 0.0164, AUROC: 0.6896, AUPRC: 0.0312 | Val Loss: 0.0179, Val AUROC: 0.7307, Val AUPRC: 0.0295
+Epoch 12/30 | Train Loss: 0.0163, AUROC: 0.6963, AUPRC: 0.0312 | Val Loss: 0.0169, Val AUROC: 0.7329, Val AUPRC: 0.0292
+Epoch 13/30 | Train Loss: 0.0160, AUROC: 0.7109, AUPRC: 0.0327 | Val Loss: 0.0172, Val AUROC: 0.7320, Val AUPRC: 0.0307
+Epoch 14/30 | Train Loss: 0.0161, AUROC: 0.7066, AUPRC: 0.0351 | Val Loss: 0.0164, Val AUROC: 0.7332, Val AUPRC: 0.0333
+Epoch 15/30 | Train Loss: 0.0160, AUROC: 0.7170, AUPRC: 0.0336 | Val Loss: 0.0163, Val AUROC: 0.7395, Val AUPRC: 0.0337
+Epoch 16/30 | Train Loss: 0.0158, AUROC: 0.7262, AUPRC: 0.0344 | Val Loss: 0.0168, Val AUROC: 0.7423, Val AUPRC: 0.0320
+Epoch 17/30 | Train Loss: 0.0159, AUROC: 0.7219, AUPRC: 0.0336 | Val Loss: 0.0163, Val AUROC: 0.7366, Val AUPRC: 0.0322
+Epoch 18/30 | Train Loss: 0.0159, AUROC: 0.7249, AUPRC: 0.0361 | Val Loss: 0.0167, Val AUROC: 0.7442, Val AUPRC: 0.0331
+Epoch 19/30 | Train Loss: 0.0157, AUROC: 0.7376, AUPRC: 0.0367 | Val Loss: 0.0164, Val AUROC: 0.7455, Val AUPRC: 0.0334
+
+Early stopping triggered at Epoch 19. Restoring weights from Best Epoch 9.
+
+6-Hour Model Training Completed in 76666.52 seconds. Best Epoch: 9
+
+================================================================================
+6-HOUR VALIDATION THRESHOLD CALIBRATION (STRICTLY ON VALIDATION SET)
+================================================================================
+ Threshold  Accuracy  Precision  Sensitivity  Specificity  F1-Score  TP    FP    TN  FN
+      0.20  0.081274   0.012221     0.992126     0.070718  0.024145 126 10184   775   1
+      0.26  0.283150   0.014647     0.929134     0.275664  0.028840 118  7938  3021   9
+      0.30  0.609868   0.022303     0.771654     0.607993  0.043353  98  4296  6663  29
+      0.32  0.750496   0.027569     0.606299     0.752167  0.052740  77  2716  8243  50
+      0.34  0.843587   0.030940     0.417323     0.848526  0.057609  53  1660  9299  74
+      0.36  0.908984   0.037736     0.283465     0.916233  0.066605  36   918 10041  91
+      0.38  0.946058   0.035503     0.141732     0.955379  0.056782  18   489 10470 109
+      0.40  0.970503   0.045455     0.078740     0.980838  0.057637  10   210 10749 117
+      0.50  0.988544   0.000000     0.000000     1.000000  0.000000   0     0 10959 127
+
+>>> FINAL LOCKED 6-HOUR THRESHOLD = 0.30 <<<
+Validation Metrics at Locked Threshold:
+  - Accuracy:    60.99%
+  - Sensitivity: 77.17%
+  - Specificity: 60.80%
+  - Precision:   2.23%
+  - F1-Score:    0.0434
+
+Production 6-hour checkpoint successfully saved to c:\Users\srikr\OneDrive\Desktop\project\models\xvitalgnn_6h_final.pt
+
+================================================================================
+FINAL 6-HOUR HELD-OUT TEST EVALUATION (EXACT SINGLE PASS)
+================================================================================
+Test Accuracy:    59.57%
+Test Sensitivity: 70.31% (90/128)
+Test Specificity: 59.44% (6529/10984)
+Test Precision:   1.98% (90/4545)
+Test F1-Score:    0.0385
+Test AUROC:       0.7057
+Test AUPRC:       0.0376 (Prevalence: 0.0115, Lift: 3.27x)
+Confusion Matrix: TP=90, TN=6529, FP=4455, FN=38
+
+================================================================================
+COMPUTING 42-NODE EXPLAINABILITY (INTEGRATED GRADIENTS & EDGE ATTRIBUTION)
+================================================================================
+
+Saved all 6-hour results artifacts to c:\Users\srikr\OneDrive\Desktop\project\results

@@ -1,0 +1,76 @@
+{
+    "verification_status": "PASSED",
+    "total_graphs": 791827,
+    "sampled_graphs_evaluated": 10000,
+    "estimated_positive_graphs": 16628,
+    "estimated_negative_graphs": 775199,
+    "positive_graph_percentage": 2.1,
+    "nodes_per_graph": 40,
+    "edges_per_graph": 120,
+    "node_feature_dimension": [
+        40,
+        11
+    ],
+    "verification_sample_checks": [
+        {
+            "patient_id": "p019797",
+            "window_idx": 23,
+            "num_nodes": 40,
+            "num_edges": 120,
+            "feature_shape": [
+                40,
+                11
+            ],
+            "label": 0,
+            "passed": true
+        },
+        {
+            "patient_id": "p003449",
+            "window_idx": 25,
+            "num_nodes": 40,
+            "num_edges": 120,
+            "feature_shape": [
+                40,
+                11
+            ],
+            "label": 1,
+            "passed": true
+        },
+        {
+            "patient_id": "p000772",
+            "window_idx": 59,
+            "num_nodes": 40,
+            "num_edges": 120,
+            "feature_shape": [
+                40,
+                11
+            ],
+            "label": 0,
+            "passed": true
+        },
+        {
+            "patient_id": "p102721",
+            "window_idx": 1,
+            "num_nodes": 40,
+            "num_edges": 120,
+            "feature_shape": [
+                40,
+                11
+            ],
+            "label": 0,
+            "passed": true
+        },
+        {
+            "patient_id": "p008534",
+            "window_idx": 8,
+            "num_nodes": 40,
+            "num_edges": 120,
+            "feature_shape": [
+                40,
+                11
+            ],
+            "label": 0,
+            "passed": true
+        }
+    ]
+}

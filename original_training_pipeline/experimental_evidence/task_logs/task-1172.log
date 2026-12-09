@@ -1,0 +1,48 @@
+findfont: Failed to find font weight 600, now using 700.
+================================================================================
+PHASE P: PATIENT-LEVEL STATISTICAL VALIDATION & 95% CONFIDENCE INTERVALS
+================================================================================
+
+[STEP 1] Loading Dataset & Patient-Level Split...
+  - Total Test Patients: 2,109
+  - 12h Test Windows:    5,107 (Pos: 107, Neg: 5,000)
+  - 6h Test Windows:     11,095 (Pos: 121, Neg: 10,974)
+
+[STEP 2] Running Single-Pass Locked Test Forward Inference...
+
+[STEP 3] Executing Patient-Level Bootstrap (N = 2,000 Replicates)...
+  - 12h Bootstrap Complete in 10.28s (Invalid Replicates: 0)
+  - 6h  Bootstrap Complete in 15.02s (Invalid Replicates: 0)
+
+================================================================================
+HELD-OUT TEST PATIENT-LEVEL BOOTSTRAP RESULTS (2000 REPLICATES, SEED=42)
+================================================================================
+Metric             | 12h Point Est | 12h 95% CI             | 6h Point Est  | 6h 95% CI             
+-----------------------------------------------------------------------------------------------
+Accuracy           | 62.87%        | [61.18%, 64.57%]       | 63.52%        | [61.95%, 65.13%]      
+Sensitivity        | 77.57%        | [69.17%, 85.22%]       | 69.42%        | [61.42%, 77.21%]      
+Specificity        | 62.56%        | [60.84%, 64.29%]       | 63.46%        | [61.88%, 65.07%]      
+Precision          | 4.25%         | [3.31%, 5.19%]         | 2.05%         | [1.61%, 2.51%]        
+F1-Score           | 0.0805        | [0.0634, 0.0975]       | 0.0399        | [0.0314, 0.0486]      
+AUROC              | 0.7629        | [0.7159, 0.8076]       | 0.7235        | [0.6767, 0.7684]      
+AUPRC              | 0.0729        | [0.0515, 0.1121]       | 0.0320        | [0.0228, 0.0526]      
+Brier Score        | 0.0200        | [0.0166, 0.0238]       | 0.0107        | [0.0089, 0.0126]      
+===============================================================================================
+
+[STEP 4] Generating Publication-Quality Bootstrap Distributions & Comparison Plots...
+  - Saved 12h Bootstrap Figure: c:\Users\srikr\OneDrive\Desktop\project\results\12h_bootstrap_metrics.png
+  - Saved 6h Bootstrap Figure:  c:\Users\srikr\OneDrive\Desktop\project\results\6h_bootstrap_metrics.png
+  - Saved Comparison Figure:    c:\Users\srikr\OneDrive\Desktop\project\results\bootstrap_model_comparison.png
+
+[STEP 5] Exporting JSON Bootstrap Summary Files...
+  - Saved 12h_bootstrap_results.json
+  - Saved 6h_bootstrap_results.json
+  - Saved bootstrap_comparison.json
+
+[VERIFICATION] Checkpoints Verified Intact & Unmodified:
+  - 12h Hash: ed9033b143ccd04ba62930436c98a03ea423ad207075f45e89291530a450d999
+  - 6h Hash:  23e65bcb28d58f264fcf4b51ae091432e2089b151164c0f9f2fae79e0ba5db5e
+
+================================================================================
+PHASE P STATISTICAL VALIDATION COMPLETE
+================================================================================

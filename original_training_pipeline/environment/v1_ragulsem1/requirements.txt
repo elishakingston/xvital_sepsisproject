@@ -1,0 +1,18 @@
+# Data Analysis & Science
+pandas
+numpy
+matplotlib
+seaborn
+scikit-learn
+
+# Graph & Neural Networks
+torch
+torch-geometric
+networkx
+
+# Utilities & Environment
+tqdm
+jupyter
+notebook
+ipykernel
+pyarrow

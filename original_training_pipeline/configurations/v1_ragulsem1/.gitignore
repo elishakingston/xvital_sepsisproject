@@ -1,0 +1,33 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+
+# Large Model Checkpoints & Large Processed Files
+models/*.pt
+models/*.pth
+models/*.bin
+models/*.onnx
+
+# Data & Logs (Uncomment if processed graphs/data should not be tracked by git)
+# data/raw/
+# data/processed/
+# data/graphs/
+
+# IDE / Editor Settings
+.vscode/
+.idea/
+*.swp

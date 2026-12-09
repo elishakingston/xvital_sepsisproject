@@ -1,0 +1,46 @@
+================================================================================
+PHASE R: EXPLAINABILITY VALIDATION & SCIENTIFIC INTERPRETATION
+================================================================================
+[INTEGRITY] Production checkpoint SHA256 hashes verified unmodified.
+
+[STEP 1] Loading Dataset & Validation Observation Cohort...
+  - Extracted 12h Val Windows: 5,135
+  - Extracted 6h Val Windows:  11,102
+
+[STEP 2] Initializing Production Engines & Validating Mappings...
+  -> Node mapping verified (12h: 84 nodes, 6h: 42 nodes).
+
+[STEP 3] Computing Vital Attribution Breakdown...
+
+[STEP 4] Computing Temporal Attribution Breakdown & Figures...
+  -> Saved temporal attribution JSONs and PNG bar charts.
+
+[STEP 5] Generating Vital x Time Heatmaps...
+  -> Saved vital x time heatmap JSONs and PNG plots.
+
+[STEP 6] Analyzing Missingness Contribution...
+  -> Saved missingness attribution report.
+
+[STEP 7] Computing Feature Attribution & Dynamic/Static Separation...
+  -> Saved feature attribution breakdowns.
+
+[STEP 8] Validating Edge Attributions...
+
+[STEP 9] Evaluating Explanation Stability (N = 20 Iterations)...
+  -> Max probability diff: 0.00e+00 | Max node diff: 0.00e+00
+
+[STEP 10] Running Validation Input Perturbation Sanity Check...
+  -> High-attribution perturbation delta: 0.0154
+  -> Low-attribution perturbation delta:  0.0119
+  -> Sensitivity ratio: 1.3x
+
+[STEP 11] Extracting High-Risk and Low-Risk Validation Case Studies...
+
+[STEP 12] Compiling Master Validation Summary...
+  -> Saved results/explanation_validation_summary.json.
+
+[FINAL INTEGRITY] Production checkpoints verified 100% untouched.
+
+================================================================================
+PHASE R EXPLAINABILITY VALIDATION COMPLETE
+================================================================================

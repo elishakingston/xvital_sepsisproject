@@ -1,0 +1,8 @@
+Device: cpu
+Loading c:\Users\srikr\OneDrive\Desktop\project\Dataset.csv...
+Data ready. Train: 52,279, Val: 11,086, Test: 11,112
+Model trained. Best Epoch: 24 (Val AUROC: 0.7480)
+Testing explainability on positive and negative test samples...
+Selected Positive Sample: Patient 3657 (Pred Prob: 0.8564)
+Selected Negative Sample: Patient 9939 (Pred Prob: 0.0207)
+Explainability execution verified successfully!

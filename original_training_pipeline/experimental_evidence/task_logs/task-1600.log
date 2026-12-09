@@ -1,0 +1,95 @@
+================================================================================
+PHASE Q: BASELINE & ABLATION EXPERIMENTS
+================================================================================
+
+[STEP 1] Loading Dataset & Patient-Level Split...
+
+[STEP 2] Extracting 12-Hour Observation Windows...
+  - Train Windows: 24,153 (Pos: 522, Neg: 23,631)
+  - Val Windows:   5,135 (Pos: 120, Neg: 5,015)
+  - Test Windows:  5,107 (Pos: 107, Neg: 5,000)
+
+[STEP 3] Preprocessing observation windows...
+
+[BASELINE 1] Training Clinical Summary Logistic Regression...
+  -> Clinical LogReg Val AUROC: 0.6981 | Val AUPRC: 0.0810 | tau = 0.4000
+
+[BASELINE 2] Training 2-Layer LSTM Sequence Model...
+  -> LSTM Val AUROC: 0.7498 | Val AUPRC: 0.1007 | tau = 0.3100
+
+[BASELINE 3] Training 2-Layer GRU Sequence Model...
+  -> GRU Val AUROC: 0.7584 | Val AUPRC: 0.1154 | tau = 0.3100
+
+[BASELINE 4] Training Homogeneous GCN Baseline...
+  -> GCN Val AUROC: 0.7516 | Val AUPRC: 0.0782 | tau = 0.3500
+
+[BASELINE 5] Training Single-Relation RGCN Baseline...
+  -> Single-Relation RGCN Val AUROC: 0.7604 | Val AUPRC: 0.1144 | tau = 0.3600
+
+[REFERENCE] Loading Locked Production 12-Hour X-VitalGNN Reference Checkpoint...
+  -> X-VitalGNN Val AUROC: 0.7920 | Val AUPRC: 0.1371 | tau = 0.3600
+
+================================================================================
+RUNNING FOCUSED X-VITALGNN ABLATION EXPERIMENTS
+================================================================================
+
+[ABLATION B] Removing Temporal Edges (Cross-Vital Edges Only)...
+  -> No Temporal Edges Val AUROC: 0.7511 | Val AUPRC: 0.1567
+
+[ABLATION C] Removing Cross-Vital Edges (Temporal Edges Only)...
+  -> No Cross-Vital Edges Val AUROC: 0.7828 | Val AUPRC: 0.1442
+
+[ABLATION E] Removing Velocity Delta Feature (10 Node Features)...
+  -> No Velocity Delta Val AUROC: 0.7794 | Val AUPRC: 0.1282
+
+[ABLATION F] Removing Missingness Mask Feature (10 Node Features)...
+  -> No Mask Feature Val AUROC: 0.7361 | Val AUPRC: 0.1176
+
+================================================================================
+COMPUTING FINAL HELD-OUT TEST EVALUATIONS & BOOTSTRAP UNCERTAINTIES
+================================================================================
+
+--- FINAL HELD-OUT TEST BASELINE COMPARISON TABLE ---
+                      accuracy  sensitivity  specificity  precision  f1_score     auroc     auprc     brier  threshold    tp      tn      fp    fn
+Clinical Baseline     0.510084     0.757009       0.5048   0.031678  0.060811  0.692860  0.045919  0.206988       0.40  81.0  2524.0  2476.0  26.0
+LSTM                  0.678481     0.598131       0.6802   0.038485  0.072316  0.722987  0.069183  0.092530       0.31  64.0  3401.0  1599.0  43.0
+GRU                   0.681613     0.644860       0.6824   0.041642  0.078231  0.739996  0.071551  0.089476       0.31  69.0  3412.0  1588.0  38.0
+GCN                   0.558645     0.728972       0.5550   0.033869  0.064730  0.699936  0.057418  0.120626       0.35  78.0  2775.0  2225.0  29.0
+Single-Relation RGCN  0.614451     0.728972       0.6120   0.038652  0.073412  0.724391  0.068271  0.125037       0.36  78.0  3060.0  1940.0  29.0
+X-VitalGNN            0.609360     0.775701       0.6058   0.040409  0.076816  0.762789  0.073358  0.123026       0.36  83.0  3029.0  1971.0  24.0
+
+--- FINAL HELD-OUT TEST ABLATION STUDY TABLE ---
+                             accuracy  sensitivity  specificity  precision  f1_score     auroc     auprc     brier  threshold    tp      tn      fp    fn
+Full X-VitalGNN (Reference)  0.609360     0.775701       0.6058   0.040409  0.076816  0.762789  0.073358  0.123026       0.36  83.0  3029.0  1971.0  24.0
+No Temporal Edges            0.679851     0.570093       0.6822   0.036970  0.069437  0.686273  0.052533  0.124680       0.38  61.0  3411.0  1589.0  46.0
+No Cross-Vital Edges         0.678481     0.672897       0.6786   0.042883  0.080627  0.734232  0.056021  0.133198       0.39  72.0  3393.0  1607.0  35.0
+Single-Relation (Merged)     0.614451     0.728972       0.6120   0.038652  0.073412  0.724391  0.068271  0.125037       0.36  78.0  3060.0  1940.0  29.0
+No Velocity Delta Feature    0.661837     0.710280       0.6608   0.042889  0.080894  0.749755  0.063661  0.117050       0.37  76.0  3304.0  1696.0  31.0
+No Missingness Mask Feature  0.631095     0.616822       0.6314   0.034573  0.065476  0.672675  0.037629  0.118708       0.35  66.0  3157.0  1843.0  41.0
+
+[STEP 4] Computing Paired Patient-Level Bootstrap Differences (N = 2,000 Replicates)...
+
+--- PAIRED DIFFERENCE 95% BOOTSTRAP CONFIDENCE INTERVALS ---
+  [X-VitalGNN vs LSTM]
+     Delta AUROC: +0.0397 [95% CI: 0.0108, 0.0676]
+     Delta AUPRC: +0.0061 [95% CI: -0.0157, 0.0272]
+  [X-VitalGNN vs GRU]
+     Delta AUROC: +0.0230 [95% CI: -0.0124, 0.0604]
+     Delta AUPRC: +0.0015 [95% CI: -0.0225, 0.0232]
+  [X-VitalGNN vs GCN]
+     Delta AUROC: +0.0623 [95% CI: 0.0252, 0.0977]
+     Delta AUPRC: +0.0156 [95% CI: -0.0141, 0.0469]
+  [X-VitalGNN vs Single-Relation RGCN]
+     Delta AUROC: +0.0382 [95% CI: 0.0085, 0.0689]
+     Delta AUPRC: +0.0065 [95% CI: -0.0152, 0.0269]
+
+[STEP 5] Generating Publication-Quality Figures...
+  -> Saved all 4 publication-quality comparison figures in results/.
+
+[VERIFICATION] Production Checkpoints Verified Intact & Unmodified:
+  - 12h Hash: ed9033b143ccd04ba62930436c98a03ea423ad207075f45e89291530a450d999
+  - 6h Hash:  23e65bcb28d58f264fcf4b51ae091432e2089b151164c0f9f2fae79e0ba5db5e
+
+================================================================================
+PHASE Q BASELINE & ABLATION EXPERIMENTS COMPLETE
+================================================================================

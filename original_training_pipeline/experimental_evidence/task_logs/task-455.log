@@ -1,0 +1,40 @@
+
+==================================================
+FINAL HELD-OUT TEST EVALUATION (EXACT SINGLE PASS)
+==================================================
+Model:
+12-hour Temporal-Dynamics X-VitalGNN
+
+Threshold:
+0.36
+
+Accuracy:
+69.17%
+
+Precision:
+4.92% (0.0492)
+
+Sensitivity:
+71.68% (0.7168)
+
+Specificity:
+69.12% (0.6912)
+
+F1:
+0.0920
+
+AUROC:
+0.7659
+
+AUPRC:
+0.0750
+
+TP:
+81
+TN:
+3505
+FP:
+1566
+FN:
+32
+==================================================
