@@ -1,0 +1,4 @@
+# Ignore heavy cached tensors, checkpoints, and ephemeral run logs inside journal_research
+artifacts/
+*.pt
+*.joblib

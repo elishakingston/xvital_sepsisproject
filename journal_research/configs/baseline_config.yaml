@@ -1,0 +1,89 @@
+# Centralized Stage 2 Baseline Experimental Configuration
+experiment:
+  name: "xvitalgnn_journal_stage2"
+  random_seed: 42
+  default_device: "auto" # "auto", "cuda", or "cpu"
+  checkpoint_dir: "journal_research/artifacts/checkpoints"
+  log_dir: "journal_research/artifacts/logs"
+  cache_dir: "journal_research/artifacts/cache"
+
+protocol:
+  lookback_hours_options: [6, 12]
+  physionet_shift_hours: 6
+  additional_target_shift_hours: 0
+  common_support_range: [11, 58]
+  risk_set_ratio_k: 10
+  primary_regime: "risk_set_matched"
+  secondary_regime: "causal_rolling"
+  split_ratios: [0.70, 0.15, 0.15]
+  lock_test_during_dev: true
+
+deep_models:
+  rgcn:
+    in_channels: 11
+    hidden_dim: 64
+    num_layers: 2
+    num_relations: 2
+    dropout: 0.30
+    use_demographic_fusion: false # Physiological graph only by default
+  rnn:
+    rnn_type: "gru" # "gru" or "lstm"
+    in_channels: 21 # [norm_7, mask_7, delta_7]
+    hidden_dim: 64
+    num_layers: 2
+    dropout: 0.30
+
+training:
+  epochs: 40
+  batch_size: 256
+  eval_batch_size: 512
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  grad_clip_norm: 2.0
+  early_stopping_patience: 10
+  early_stopping_metric: "val_auprc"
+  loss: "focal" # "focal" or "weighted_bce"
+  focal_alpha: 0.75
+  focal_gamma: 2.0
+
+tabular_and_hybrid:
+  logistic_regression:
+    C: 1.0
+    max_iter: 1000
+    class_weight: "balanced"
+  random_forest:
+    n_estimators: 300
+    max_depth: 12
+    min_samples_leaf: 5
+    class_weight: "balanced_subsample"
+  xgboost:
+    n_estimators: 300
+    max_depth: 4
+    learning_rate: 0.05
+    subsample: 0.85
+    colsample_bytree: 0.85
+    reg_lambda: 1.0
+    early_stopping_rounds: 30
+  lightgbm:
+    n_estimators: 300
+    max_depth: 5
+    num_leaves: 31
+    learning_rate: 0.05
+    subsample: 0.85
+    colsample_bytree: 0.85
+    reg_lambda: 1.0
+    early_stopping_rounds: 30
+
+evaluation:
+  bootstrap_iterations: 2000
+  ece_bins: 10
+  default_threshold: 0.50
+  optimize_threshold_on_val_metric: "f1"
+  physionet_utility:
+    dt_early: -12.0
+    dt_optimal: -6.0
+    dt_late: 3.0
+    max_u_tp: 1.0
+    min_u_fn: -2.0
+    u_fp: -0.05
+    u_tn: 0.0

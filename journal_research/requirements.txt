@@ -1,0 +1,13 @@
+# Core Scientific & Deep Learning Dependencies for X-VitalGNN Journal Extension
+numpy>=1.24.0
+pandas>=2.0.0
+scipy>=1.10.0
+scikit-learn>=1.3.0
+torch>=2.1.0
+torch-geometric>=2.4.0
+xgboost>=2.0.0
+lightgbm>=4.0.0
+pyyaml>=6.0
+joblib>=1.3.0
+matplotlib>=3.7.0
+nbformat>=5.9.0
