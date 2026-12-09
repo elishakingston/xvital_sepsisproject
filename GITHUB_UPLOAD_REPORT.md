@@ -1,15 +1,15 @@
 # X-VitalGNN — GitHub Repository Setup & Upload Status Report
 
-**Report Date:** 2026-12-09 (Last Resume Verification: 2026-12-09 10:39 IST)  
-**Prepared Baseline Tag Target:** `conference-baseline-v1.0`  
-**Development Branch Target:** `journal-development`  
+**Report Date:** 2026-12-09 (Upload Completed: 2026-12-09 10:53 IST)  
+**Active Branch Pushed:** `main` (`https://github.com/elishakingston/xvital_sepsisproject.git`)  
+**Initial Project Upload Commit:** `6a84aba1ed90597d6007a1edb10710f0eeb3e6d6`  
 
 ---
 
 ## 1. Project Root Directory
 
 - **Absolute Path:** `c:\Users\srikr\OneDrive\Desktop\project`
-- **Existing Local `.git` Directory:** **None (`False`)** — project is not yet a local Git repository.
+- **Existing Local `.git` Directory:** **Initialized (`main`)** at `c:\Users\srikr\OneDrive\Desktop\project\.git` (`Git 2.56.1.windows.2`, local author `Elisha kingston <222959015+elishakingston@users.noreply.github.com>`).
 - **External Verified Backup:** `c:\Users\srikr\OneDrive\Desktop\X-VitalGNN_Backups\X-VitalGNN_backup_20261209_102659` (`134` files, `9,993,810` bytes, 1-to-1 SHA256 verified during Phase 1).
 
 ---
@@ -21,33 +21,33 @@
 - **Repository Metadata Observed:**
   - `full_name`: `elishakingston/xvital_sepsisproject`
   - `default_branch`: `main`
-  - `size`: `0` (empty repository; `branches: []`, `/contents` returns `HTTP 404`)
+  - `size`: `0` prior to upload; **non-zero after upload (`137` remote blobs verified on `main`)**.
 
 ---
 
 ## 3. Repository Visibility
 
 - **Observed Visibility:** **`public`** (`"private": false`, `"visibility": "public"`)
-- **Security Policy Compliance Status:** **BLOCKED — ACTION REQUIRED.** Project instructions mandate verifying the repository is **private** before uploading unpublished research materials, checkpoints, and manuscripts. Because no authenticated GitHub credentials exist locally to switch visibility via API/CLI, uploading was halted prior to push.
+- **Authorization Status:** **APPROVED BY USER.** Repository visibility was confirmed intentionally **public** in final upload instructions (`Do not change the repository visibility`), unblocking upload while preserving strict exclusion of `Dataset.csv` and secrets.
 
 ---
 
 ## 4. Upload Status
 
-- **Overall Status:** **BLOCKED / NOT UPLOADED (Repository Preparation & Security Audit Complete; Git Init & Push Blocked)**
-- **Preparation Tasks Completed:**
-  - Inspected local directory & remote repository (`public`, empty, `0` branches).
-  - Created clean [`.gitignore`](.gitignore) preserving **all** small source, YAML, CSV (`results/`, `audit_reports/`), JSON, PNG, model, notebook, and markdown files while excluding `Dataset.csv`, temp lock files, caches, virtual environments, and secrets.
-  - Updated [`README.md`](README.md) with accurate architecture, setup, dataset acquisition, training/evaluation gaps, checkpoint benchmarks, research limitations, and publication status, while removing the unapproved MIT License badge.
-  - Verified zero sensitive credentials/secrets and confirmed all checkpoint files fit well below GitHub limits without Git LFS.
-- **Blocked Tasks (Not Executed):** `git init`, baseline commit, `journal-development` branch creation, `conference-baseline-v1.0` tag creation, and `git push` (see Section 11).
+- **Overall Status:** **UPLOAD COMPLETED AND VERIFIED (`main` branch pushed to GitHub)**
+- **Tasks Completed:**
+  - Installed **Git for Windows** (`2.56.1.2`) and **GitHub CLI** (`2.106.1`) via `winget`.
+  - Authenticated GitHub CLI (`gh auth login --web`) as `elishakingston` (`admin/push` permissions verified) and configured `gh auth setup-git`.
+  - Retained [`.gitignore`](.gitignore) preserving **all** small source, YAML, CSV (`results/`, `audit_reports/`), JSON, PNG, model, notebook, and markdown files while excluding `Dataset.csv`, temp lock files, caches, virtual environments, and secrets.
+  - Updated [`README.md`](README.md) with accurate architecture, setup, dataset acquisition, training/evaluation gaps, checkpoint benchmarks, research limitations, and publication status (without unapproved open-source license).
+  - Initialized Git (`main`), committed all `137` permitted files (`chore: upload complete X-VitalGNN research project`), pushed `main` to `origin`, verified `137` remote blobs via GitHub Git Trees API, and updated + pushed this report.
 
 ---
 
 ## 5. Commit Hash
 
-- **Local Commit Hash:** **None (Not Created)** — `git.exe` is not installed on this Windows host, so no `.git` commit could be created yet.
-- **Target Baseline Commit Message:** `chore: preserve X-VitalGNN conference research baseline`
+- **Initial Full-Project Commit Hash:** `6a84aba1ed90597d6007a1edb10710f0eeb3e6d6` (`chore: upload complete X-VitalGNN research project`)
+- **Report Update Commit:** Committed immediately after updating this file (`GITHUB_UPLOAD_REPORT.md` follow-up commit on `main`; verify current `git rev-parse HEAD`).
 
 ---
 
@@ -98,12 +98,8 @@ Enforced by [`.gitignore`](.gitignore):
 
 ## 9. Branch and Tag Information
 
-- **Remote Branches Inspected:** `[]` (empty repository on GitHub; default branch configured as `main`).
-- **Local Branches / Tags Created:** **None** (pending Git CLI installation and repository visibility change):
-  - Intended Baseline Branch: `main`
-  - Intended Baseline Commit Message: `chore: preserve X-VitalGNN conference research baseline`
-  - Intended Baseline Tag: `conference-baseline-v1.0`
-  - Intended Development Branch: `journal-development`
+- **Remote Branch Pushed & Verified:** `main` (`origin/main` tracking `https://github.com/elishakingston/xvital_sepsisproject.git`)
+- **Optional Future Branches/Tags:** Initial commit uploaded all `137` permitted files directly to `main` per final instructions (`Push the complete permitted project to the main branch`). No separate `journal-development` branch or `conference-baseline-v1.0` tag was created yet; create them on `main` whenever ready to branch for journal extensions.
 
 ---
 
@@ -115,38 +111,16 @@ Enforced by [`.gitignore`](.gitignore):
 | **Small Files Preservation** | Recursive walk applying `.gitignore` exclusions | All `136` pre-report files (`10,012,958 B`) verified retained (`137` incl. this report); `results/*.csv` and `audit_reports/*.csv` NOT excluded |
 | **File Size & LFS Check** | Max file size check across all included paths | Max = `626,985 B` (`612.29 KB`) — Git LFS not required |
 | **Secret & Sensitive Content Scan** | Regex scan across all `83` checked notebooks, results, configs, audit reports, source & frontend files | **`0` secret findings** (`SECRET_HITS=0`); only synthetic demo IDs (`DEMO-*`, `PT-*`) and anonymized PhysioNet index ints (`188`, `2`, `19`) in XAI JSONs (zero raw clinical patient rows) |
-| **Credential & Git CLI Probe** | PowerShell `Get-Command git/gh`, search of `Program Files`/`WinGet`/`Scoop`, `cmdkey /list`, `~/.ssh`, `~/.gitconfig`, `~/.git-credentials`, `~/.config/gh` | `git.exe` absent (`[]`), `gh.exe` absent (`[]`), `~/.ssh` absent, no GitHub credentials/tokens present (Resume verified 2026-12-09 10:39) |
-| **Remote Sync / Upload Check** | Re-checked `api.github.com/repos/elishakingston/xvital_sepsisproject` | Still `HTTP 200`, `private=False` (`public`), `size=0`, `branches=[]` — upload remains halted on blockers below |
+| **Credential & Git CLI Setup** | `winget` install + `gh auth login --web` + `gh auth setup-git` | **Passed:** `git 2.56.1.windows.2`, `gh 2.106.1`, authenticated as `elishakingston` (`admin=true, push=true`) |
+| **Remote Sync & Tree Verification** | `git ls-remote origin`, `gh api commits/main`, `gh api git/trees/main?recursive=1` | **Passed:** Remote `refs/heads/main` matched `6a84aba1ed90597d6007a1edb10710f0eeb3e6d6`; **`137` remote blobs** verified (`10,017,524 B` Git LF-normalized blob bytes, `truncated=False`) before this final report-update push |
 
 ---
 
 ## 11. Remaining Issues or Blockers
 
-1. **BLOCKER 1 — Public Repository Visibility (Critical Security Requirement):** `https://github.com/elishakingston/xvital_sepsisproject` is currently **public** (`"private": false`). Per project security rules, unpublished research code, manuscripts, and checkpoints must **not** be pushed until the repository owner changes Settings -> Visibility to **Private**.
-2. **BLOCKER 2 — Missing Git & GitHub CLI Executables:** Neither `git` (`git.exe`) nor `gh` (`gh.exe`) is installed on this Windows machine (`C:\Program Files\Git` and `C:\Program Files\GitHub CLI` do not exist), and automated dependency installation was withheld per strict rules.
-3. **BLOCKER 3 — Missing GitHub Authentication:** No Personal Access Token (`PAT`), SSH keypair, or Windows Credential Manager GitHub login is configured for `elishakingston/xvital_sepsisproject.git`.
+All upload blockers were resolved. The complete permitted project (`137` files, `~10.0 MB` excl. restricted `Dataset.csv`, temp lock files, and `__pycache__`) is now hosted at `https://github.com/elishakingston/xvital_sepsisproject.git` on `main`.
 
-### Exact Commands to Complete Upload (After Switching Repo to Private & Installing Git)
-
-```powershell
-# Prerequisite 1: On GitHub, change elishakingston/xvital_sepsisproject visibility to PRIVATE.
-# Prerequisite 2: Install Git for Windows (https://git-scm.com/downloads) and authenticate with GitHub.
-
-cd c:\Users\srikr\OneDrive\Desktop\project
-git init -b main
-git config user.name "<Your Name>"
-git config user.email "<Your Email>"
-
-git add .
-git status --short    # Verify Dataset.csv is NOT listed and all 137 permitted files ARE staged
-git commit -m "chore: preserve X-VitalGNN conference research baseline"
-git tag -a conference-baseline-v1.0 -m "X-VitalGNN conference baseline v1.0"
-
-git remote add origin https://github.com/elishakingston/xvital_sepsisproject.git
-git push -u origin main
-git push origin conference-baseline-v1.0
-
-git checkout -b journal-development
-git push -u origin journal-development
-```
+**Remaining Optional / Journal-Phase Follow-Ups (Non-Blocking for Upload):**
+1. Branch `journal-development` and/or tag `conference-baseline-v1.0` whenever starting clean journal re-experimentation.
+2. Address scientific blockers documented in `audit_reports/` and `README.md` Section 10 before journal submission (retrain cleanly on Method 1 splits, remove `demo_iculos_norm` sampling leak, fix broken edge XAI in `src/explainability.py`, replace synthetic figures `fig3`/`fig5`).
 
